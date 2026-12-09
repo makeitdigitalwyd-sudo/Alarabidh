@@ -254,9 +254,11 @@
     }
 
     @media print {
-      body * { visibility: hidden !important; }
-      #successPassCard, #successPassCard * { visibility: visible !important; }
-      #successPassCard {
+      @page { size: A4; margin: 12mm; }
+      body:not(.printing-admin-pdf) * { visibility: hidden !important; }
+      body:not(.printing-admin-pdf) #successPassCard,
+      body:not(.printing-admin-pdf) #successPassCard * { visibility: visible !important; }
+      body:not(.printing-admin-pdf) #successPassCard {
         position: fixed !important;
         inset: 0 !important;
         display: flex !important;
@@ -264,6 +266,25 @@
         justify-content: center !important;
         background: #FCF9F2 !important;
         padding: 24px !important;
+      }
+      body.printing-admin-pdf > *:not(#adminPdfReport) {
+        display: none !important;
+      }
+      body.printing-admin-pdf #adminPdfReport {
+        display: block !important;
+        visibility: visible !important;
+        position: static !important;
+        width: 100% !important;
+        background: #FFFFFF !important;
+        color: #261B12 !important;
+        padding: 0 !important;
+      }
+      body.printing-admin-pdf #adminPdfReport thead {
+        display: table-header-group;
+      }
+      body.printing-admin-pdf #adminPdfReport tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
       }
       .no-print { display: none !important; }
     }
@@ -277,8 +298,8 @@
   <header class="sticky top-0 z-40 border-b border-[#C5A059]/45 bg-[#FCF9F2]/95 backdrop-blur-md shadow-sm">
     <div class="max-w-5xl mx-auto px-4 py-3">
       <div class="flex items-center justify-between gap-3">
-        <!-- Brand / Home Link -->
-        <button type="button" onclick="goHome()" class="flex items-center gap-3 text-right group">
+        <!-- Brand / Home Link (5 clicks opens hidden Admin Login) -->
+        <button id="brandHomeBtn" type="button" onclick="handleBrandIconClick()" class="flex items-center gap-3 text-right group select-none">
           <div class="w-11 h-11 rounded-2xl bg-[#261B12] border-2 border-[#C5A059] flex items-center justify-center text-[#F5D78E] font-calligraphy font-bold text-2xl shadow-md shrink-0 transition-transform group-hover:scale-105">
             ع
           </div>
@@ -342,10 +363,6 @@
         <button id="navTopics" type="button" onclick="goToTopics(); closeHomeMenu();" class="px-4 py-3 rounded-2xl text-sm font-semibold transition-all souq-pill flex items-center justify-between">
           <span>مواضيع المسابقة</span>
           <span class="text-[#9A7426]">←</span>
-        </button>
-        <button id="navAdmin" type="button" onclick="switchView('admin'); closeHomeMenu();" class="px-4 py-3 rounded-2xl text-sm font-semibold transition-all souq-pill flex items-center justify-between">
-          <span>لوحة الإدارة</span>
-          <span id="navAdminCount" class="px-2 py-0.5 rounded-full bg-[#261B12] text-[#F9EBC3] text-xs font-latin">0</span>
         </button>
         <button id="navQr" type="button" onclick="switchView('qr'); closeHomeMenu();" class="px-4 py-3 rounded-2xl text-sm font-semibold transition-all souq-pill font-latin flex items-center justify-between">
           <span>QR Studio</span>
@@ -931,6 +948,9 @@
             <button type="button" onclick="copyGroupInviteLink()" class="px-3.5 py-2 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-latin font-semibold transition">
               Copy Group Link
             </button>
+            <button type="button" onclick="exportAdminPdf()" class="px-3.5 py-2 rounded-full bg-[#261B12] hover:bg-[#3A2B1D] text-[#F5D78E] border border-[#C5A059] text-xs font-latin font-semibold transition">
+              Export PDF
+            </button>
             <button onclick="exportCsv()" class="souq-pill px-3.5 py-2 rounded-full text-xs font-latin font-semibold">
               Export CSV
             </button>
@@ -1310,10 +1330,11 @@
 
     function switchView(view) {
       const views = { register: 'viewRegister', admin: 'viewAdmin', qr: 'viewQr' };
-      const navs = { register: 'navRegister', admin: 'navAdmin', qr: 'navQr' };
+      const navs = { register: 'navRegister', qr: 'navQr' };
       Object.keys(views).forEach(k => {
-        document.getElementById(views[k]).classList.toggle('hidden', k !== view);
-        const btn = document.getElementById(navs[k]);
+        document.getElementById(views[k])?.classList.toggle('hidden', k !== view);
+        const btn = navs[k] ? document.getElementById(navs[k]) : null;
+        if (!btn) return;
         if (k === view) {
           btn.className = 'px-4 py-1.5 rounded-full text-xs sm:text-sm whitespace-nowrap font-bold transition-all souq-pill-dark flex items-center gap-1.5';
         } else {
@@ -1458,7 +1479,6 @@
       const verified = candidates.filter(c => c.status === 'verified').length;
       const pending = candidates.filter(c => c.status === 'pending').length;
 
-      document.getElementById('navAdminCount').textContent = total;
       document.getElementById('statTotal').textContent = total;
       document.getElementById('statVerified').textContent = verified;
       document.getElementById('statPending').textContent = pending;
@@ -1588,6 +1608,129 @@
       a.click();
       URL.revokeObjectURL(url);
       showToast('CSV exported successfully', 'success');
+    }
+
+    function getFilteredAdminCandidates() {
+      const q = (document.getElementById('adminSearch')?.value || '').trim().toLowerCase();
+      const filterStatus = document.getElementById('adminStatusFilter')?.value || 'all';
+      return candidates.filter(c => {
+        const matchStatus = filterStatus === 'all' || c.status === filterStatus;
+        const matchQ = !q || c.name.toLowerCase().includes(q) || (c.college || '').toLowerCase().includes(q) || c.id.toLowerCase().includes(q);
+        return matchStatus && matchQ;
+      });
+    }
+
+    function exportAdminPdf() {
+      const filtered = getFilteredAdminCandidates();
+      if (filtered.length === 0) {
+        showToast('لا توجد بيانات للتصدير • No candidates to export', 'error');
+        return;
+      }
+
+      const q = (document.getElementById('adminSearch')?.value || '').trim();
+      const filterStatus = document.getElementById('adminStatusFilter')?.value || 'all';
+      const verifiedCount = filtered.filter(c => c.status === 'verified').length;
+      const pendingCount = filtered.filter(c => c.status === 'pending').length;
+      const rejectedCount = filtered.filter(c => c.status === 'rejected').length;
+      const revenue = verifiedCount * 50;
+      const generatedAt = new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+
+      const statusLabels = {
+        verified: 'Verified',
+        pending: 'Pending',
+        rejected: 'Rejected'
+      };
+
+      const rowsHtml = filtered.map((c, idx) => {
+        const regDate = c.createdAt ? new Date(c.createdAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : '-';
+        const statusColor = c.status === 'verified' ? '#065F46' : (c.status === 'rejected' ? '#9F1239' : '#9A7426');
+        return `
+          <tr style="border-bottom: 1px solid #E5DCC5;">
+            <td style="padding: 7px 8px; font-size: 11px; color: #5C4B3B;">${idx + 1}</td>
+            <td style="padding: 7px 8px; font-size: 11px; font-weight: 700; color: #9A7426; white-space: nowrap;" dir="ltr">${escapeHtml(c.id)}</td>
+            <td style="padding: 7px 8px; font-size: 12px; font-weight: 700; color: #261B12;">${escapeHtml(c.name)}</td>
+            <td style="padding: 7px 8px; font-size: 11px; text-align: center;">${escapeHtml(String(c.age || '-'))}</td>
+            <td style="padding: 7px 8px; font-size: 11px; color: #5C4B3B;">${escapeHtml(c.college || '-')}</td>
+            <td style="padding: 7px 8px; font-size: 11px; font-family: monospace; white-space: nowrap;" dir="ltr">${escapeHtml(c.phone || '-')}</td>
+            <td style="padding: 7px 8px; font-size: 11px; font-weight: 700; color: ${statusColor};">${statusLabels[c.status] || 'Pending'}</td>
+            <td style="padding: 7px 8px; font-size: 10px; color: #5C4B3B; white-space: nowrap;" dir="ltr">${escapeHtml(regDate)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      let reportEl = document.getElementById('adminPdfReport');
+      if (!reportEl) {
+        reportEl = document.createElement('div');
+        reportEl.id = 'adminPdfReport';
+        reportEl.className = 'hidden';
+        document.body.appendChild(reportEl);
+      }
+
+      reportEl.innerHTML = `
+        <div dir="rtl" style="font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif; color: #261B12;">
+          <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #C5A059; padding-bottom: 12px; margin-bottom: 14px;">
+            <div>
+              <div style="font-size: 20px; font-weight: 800; color: #261B12;">العربي — كشف بيانات المرشحين</div>
+              <div style="font-size: 12px; color: #5C4B3B; margin-top: 2px;">جامعة دار الهدى الإسلامية • قسم اللغة العربية وآدابها • Al-Arabi Candidate Details</div>
+            </div>
+            <div style="text-align: left; font-size: 11px; color: #5C4B3B;" dir="ltr">
+              <div><strong>Generated:</strong> ${escapeHtml(generatedAt)}</div>
+              <div><strong>Filter:</strong> ${escapeHtml(filterStatus)}${q ? ` • Search: "${escapeHtml(q)}"` : ''}</div>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 14px;">
+            <div style="border: 1px solid #C5A059; border-radius: 8px; padding: 8px 10px; background: #FCF9F2;">
+              <div style="font-size: 10px; color: #5C4B3B;">Total Listed</div>
+              <div style="font-size: 16px; font-weight: 800;">${filtered.length}</div>
+            </div>
+            <div style="border: 1px solid #A7F3D0; border-radius: 8px; padding: 8px 10px; background: #ECFDF5;">
+              <div style="font-size: 10px; color: #065F46;">Verified</div>
+              <div style="font-size: 16px; font-weight: 800; color: #065F46;">${verifiedCount}</div>
+            </div>
+            <div style="border: 1px solid #C5A059; border-radius: 8px; padding: 8px 10px; background: #FFFBEB;">
+              <div style="font-size: 10px; color: #9A7426;">Pending</div>
+              <div style="font-size: 16px; font-weight: 800; color: #9A7426;">${pendingCount}</div>
+            </div>
+            <div style="border: 1px solid #FECDD3; border-radius: 8px; padding: 8px 10px; background: #FFF1F2;">
+              <div style="font-size: 10px; color: #9F1239;">Rejected</div>
+              <div style="font-size: 16px; font-weight: 800; color: #9F1239;">${rejectedCount}</div>
+            </div>
+            <div style="border: 1px solid #C5A059; border-radius: 8px; padding: 8px 10px; background: #FCF9F2;">
+              <div style="font-size: 10px; color: #5C4B3B;">Verified Fees</div>
+              <div style="font-size: 16px; font-weight: 800;" dir="ltr">₹${revenue.toLocaleString('en-IN')}</div>
+            </div>
+          </div>
+
+          <table style="width: 100%; border-collapse: collapse; text-align: right;">
+            <thead>
+              <tr style="background: #261B12; color: #F9EBC3;">
+                <th style="padding: 8px; font-size: 11px;">#</th>
+                <th style="padding: 8px; font-size: 11px;">ID</th>
+                <th style="padding: 8px; font-size: 11px;">الاسم / Name</th>
+                <th style="padding: 8px; font-size: 11px; text-align: center;">العمر / Age</th>
+                <th style="padding: 8px; font-size: 11px;">الكلية / College</th>
+                <th style="padding: 8px; font-size: 11px;">الهاتف / Phone</th>
+                <th style="padding: 8px; font-size: 11px;">الحالة / Status</th>
+                <th style="padding: 8px; font-size: 11px;">التاريخ / Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      document.body.classList.add('printing-admin-pdf');
+      const cleanup = () => {
+        document.body.classList.remove('printing-admin-pdf');
+      };
+      window.addEventListener('afterprint', cleanup, { once: true });
+      setTimeout(() => {
+        window.print();
+        setTimeout(cleanup, 1500);
+      }, 120);
     }
 
     function renderQr(containerId, text, size = 180) {
@@ -2171,6 +2314,24 @@
     function goHome() {
       switchView('register');
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    let brandClickCount = 0;
+    let brandClickTimer = null;
+    function handleBrandIconClick() {
+      brandClickCount += 1;
+      clearTimeout(brandClickTimer);
+      if (brandClickCount >= 5) {
+        brandClickCount = 0;
+        closeHomeMenu();
+        switchView('admin');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      brandClickTimer = setTimeout(() => {
+        brandClickCount = 0;
+      }, 2500);
+      goHome();
     }
   </script>
 </body>
