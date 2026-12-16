@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>العربي | Al-Arabi Championship — Darul Huda Islamic University</title>
-  <meta name="description" content="مسابقة العربي — قسم اللغة العربية وآدابها، جامعة دار الهدى الإسلامية. التسجيل الرسمي والمواضيع والجوائز." />
+  <meta name="description" content="مسابقة العربي — قسم اللغة العربية وآدابها، جامعة دار الهدى الإسلامية. الجدول الزمني والتعليمات والتحديثات المباشرة والمواضيع." />
   <meta property="og:title" content="العربي | Al-Arabi Championship — Darul Huda Islamic University" />
   <meta property="og:description" content="مسابقة لاكتشاف البطل في اللغة العربية • 19 Dec 2026 • جوائز تصل إلى ₹4,444" />
   <meta property="og:type" content="website" />
@@ -330,7 +330,7 @@
       <div class="max-w-5xl mx-auto flex items-center justify-between text-[11px] text-[#5C4B3B] gap-3">
         <div class="flex items-center gap-2 truncate">
           <span class="w-5 h-5 rounded-full bg-[#261B12] text-[#F9EBC3] text-[10px] font-bold inline-flex items-center justify-center shrink-0">✦</span>
-          <span id="liveTickerText" class="truncate">جاهز لاستقبال التسجيلات الجديدة فورياً...</span>
+          <span id="liveTickerText" class="truncate">تَنْطَلِقُ الْجَوْلَةُ الْأُولَى فِي تَمَامِ السَّاعَةِ 9:30 صَبَاحًا — يُرْجَى إِتْمَامُ التَّسْجِيلِ قَبْلَ 9:30 صَبَاحًا</span>
         </div>
         <span class="font-latin text-[#261B12] font-bold shrink-0" dir="ltr">19 Dec 2026</span>
       </div>
@@ -356,9 +356,13 @@
           <span>الصفحة الرئيسية / Home</span>
           <span class="text-[#9A7426]">←</span>
         </button>
-        <button id="navRegister" type="button" onclick="switchView('register'); closeHomeMenu(); setTimeout(()=>document.getElementById('regForm')?.scrollIntoView({behavior:'smooth', block:'start'}), 80);" class="px-4 py-3 rounded-2xl text-sm font-bold transition-all souq-pill-dark flex items-center justify-between">
-          <span>التسجيل / Register</span>
+        <button id="navRegister" type="button" onclick="goToSection('programScheduleSection'); closeHomeMenu();" class="px-4 py-3 rounded-2xl text-sm font-bold transition-all souq-pill-dark flex items-center justify-between">
+          <span>الجدول الزمني والتعليمات / Schedule</span>
           <span class="text-[#D4AF37]">✦</span>
+        </button>
+        <button id="navLiveUpdates" type="button" onclick="goToSection('liveProgramUpdatesSection'); closeHomeMenu();" class="px-4 py-3 rounded-2xl text-sm font-semibold transition-all souq-pill flex items-center justify-between">
+          <span>التحديثات المباشرة للبرنامج / Live Updates</span>
+          <span class="text-[#9A7426]">←</span>
         </button>
         <button id="navTopics" type="button" onclick="goToTopics(); closeHomeMenu();" class="px-4 py-3 rounded-2xl text-sm font-semibold transition-all souq-pill flex items-center justify-between">
           <span>مواضيع المسابقة</span>
@@ -616,224 +620,182 @@
         </div>
       </div>
 
-      <!-- Ordered 4-Step Progress Bar -->
-      <div class="souq-card rounded-2xl p-4 sm:p-5">
-        <div class="grid grid-cols-4 gap-2 text-center">
-          <div class="flex flex-col items-center gap-1.5">
-            <span id="stepBadge1" class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-latin font-bold step-badge-active transition-all">01</span>
-            <span class="text-[10px] sm:text-xs font-bold text-[#261B12]">بيانات المشارك</span>
+      <!-- ==================== PROGRAM SCHEDULE & IMPORTANT NOTICES ==================== -->
+      <div id="programScheduleSection" class="souq-card reveal-card rounded-3xl p-5 sm:p-8 space-y-6">
+        <div class="text-center space-y-2 border-b border-[#C5A059]/30 pb-5">
+          <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#261B12] text-[#F9EBC3] text-xs font-bold">
+            <span class="text-[#D4AF37]">✦</span>
+            <span>البرنامج الرسمي والتوقيت المعتمد</span>
           </div>
-          <div class="flex flex-col items-center gap-1.5">
-            <span id="stepBadge2" class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-latin font-bold step-badge-idle transition-all">02</span>
-            <span class="text-[10px] sm:text-xs font-bold text-[#261B12]">دفع ₹50</span>
+          <h3 class="font-calligraphy text-3xl sm:text-4xl font-bold text-[#261B12]">📋 الْجَدْوَلُ الزَّمَنِيُّ لِلْبَرْنَامَجِ</h3>
+          <p class="text-xs text-[#5C4B3B]">جامعة دار الهدى الإسلامية • قسم اللغة العربية وآدابها • <span class="font-latin font-bold">19 Dec 2026</span></p>
+        </div>
+
+        <!-- Schedule Timeline -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="souq-inner-card rounded-2xl p-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-[#F6F2E7] border border-[#C5A059]/50 flex items-center justify-center text-lg shrink-0">🎙️</span>
+              <span class="text-sm sm:text-base font-bold text-[#261B12]">الحَفْلُ الِافْتِتَاحِيُّ</span>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-[#261B12] text-[#F9EBC3] text-xs font-latin font-bold whitespace-nowrap shrink-0" dir="ltr">🕢 7:30 – 8:30</span>
           </div>
-          <div class="flex flex-col items-center gap-1.5">
-            <span id="stepBadge3" class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-latin font-bold step-badge-idle transition-all">03</span>
-            <span class="text-[10px] sm:text-xs font-bold text-[#261B12]">إرفاق الإيصال</span>
+
+          <div class="souq-inner-card rounded-2xl p-4 flex items-center justify-between gap-3 border-2 border-[#C5A059]">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-[#261B12] text-[#F5D78E] border border-[#C5A059] flex items-center justify-center text-lg shrink-0">✍️</span>
+              <span class="text-sm sm:text-base font-bold text-[#261B12]">الْجَوْلَةُ الْأُولَى: اخْتِبَارُ مَهَارَاتِ الْإِبْدَاعِ وَالْإِنْشَاءِ</span>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-[#261B12] text-[#F9EBC3] text-xs font-latin font-bold whitespace-nowrap shrink-0" dir="ltr">🕤 9:30 – 11:00</span>
           </div>
-          <div class="flex flex-col items-center gap-1.5">
-            <span id="stepBadge4" class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-latin font-bold step-badge-idle transition-all">04</span>
-            <span class="text-[10px] sm:text-xs font-bold text-[#261B12]">تأكيد التسجيل</span>
+
+          <div class="souq-inner-card rounded-2xl p-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-[#F6F2E7] border border-[#C5A059]/50 flex items-center justify-center text-lg shrink-0">📚</span>
+              <span class="text-sm sm:text-base font-bold text-[#261B12]">الْجَوْلَةُ الثَّانِيَةُ</span>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-[#EFE9D8] border border-[#C5A059]/60 text-[#261B12] text-xs font-latin font-bold whitespace-nowrap shrink-0" dir="ltr">🕚 11:15 – 12:15</span>
+          </div>
+
+          <div class="souq-inner-card rounded-2xl p-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-[#F6F2E7] border border-[#C5A059]/50 flex items-center justify-center text-lg shrink-0">🍽️</span>
+              <span class="text-sm sm:text-base font-bold text-[#261B12]">وَجْبَةُ الْغَدَاءِ وَصَلَاةُ الظُّهْرِ</span>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-[#EFE9D8] border border-[#C5A059]/60 text-[#261B12] text-xs font-latin font-bold whitespace-nowrap shrink-0" dir="ltr">🕧 12:20 – 1:30</span>
+          </div>
+
+          <div class="souq-inner-card rounded-2xl p-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-[#F6F2E7] border border-[#C5A059]/50 flex items-center justify-center text-lg shrink-0">📢</span>
+              <span class="text-sm sm:text-base font-bold text-[#261B12]">إِعْلَانُ نَتَائِجِ الْجَوْلَاتِ التَّمْهِيدِيَّةِ</span>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-[#EFE9D8] border border-[#C5A059]/60 text-[#261B12] text-xs font-latin font-bold whitespace-nowrap shrink-0" dir="ltr">🕜 1:30</span>
+          </div>
+
+          <div class="souq-inner-card rounded-2xl p-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-[#F6F2E7] border border-[#C5A059]/50 flex items-center justify-center text-lg shrink-0">🏆</span>
+              <span class="text-sm sm:text-base font-bold text-[#261B12]">الْجَوْلَةُ النِّهَائِيَّةُ</span>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-[#EFE9D8] border border-[#C5A059]/60 text-[#261B12] text-xs font-latin font-bold whitespace-nowrap shrink-0" dir="ltr">🕜 1:45 – 3:15</span>
+          </div>
+
+          <div class="souq-inner-card rounded-2xl p-4 flex items-center justify-between gap-3 md:col-span-2 bg-gradient-to-l from-[#FCF9F2] to-[#F6F2E7]">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-[#261B12] text-[#F5D78E] border border-[#C5A059] flex items-center justify-center text-lg shrink-0">🎖️</span>
+              <span class="text-sm sm:text-base font-bold text-[#261B12]">إِعْلَانُ النَّتَائِجِ النِّهَائِيَّةِ وَتَوْزِيعُ الْجَوَائِزِ</span>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-[#261B12] text-[#F9EBC3] text-xs font-latin font-bold whitespace-nowrap shrink-0" dir="ltr">🕞 3:30 – 4:15</span>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-[#261B12] border border-[#C5A059] px-5 py-3.5 text-center text-[#F9EBC3] text-sm sm:text-base font-bold shadow">
+          نَتَمَنَّى لِلْجَمِيعِ مُشَارَكَةً مُثْمِرَةً وَمُنَافَسَةً مُوَفَّقَةً.
+        </div>
+
+        <!-- Important Official Notices -->
+        <div class="space-y-4 pt-2">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-full bg-[#261B12] text-[#F5D78E] border border-[#C5A059] flex items-center justify-center text-xs font-bold">!</span>
+            <h4 class="font-display text-xl sm:text-2xl font-bold text-[#261B12]">تَنْبِيهَاتٌ وَتَعْلِيمَاتٌ هَامَّةٌ لِلْمُشَارِكِينَ</h4>
+          </div>
+
+          <!-- Notice 1: 9:30 Direct Start & No Formal Inaugural Event -->
+          <div class="rounded-2xl p-4 sm:p-5 bg-amber-50/90 border-2 border-[#C5A059] space-y-2.5 text-sm leading-relaxed text-[#261B12]">
+            <p class="font-bold">تَنْطَلِقُ الْجَوْلَةُ الْأُولَى فِي تَمَامِ السَّاعَةِ 9:30 صَبَاحًا، دُونَ أَيِّ تَأْخِيرٍ أَوْ تَأْجِيلٍ.</p>
+            <p class="font-semibold">📢 نُحِيطُ الْمُشَارِكِينَ عِلْمًا بِأَنَّهُ لَنْ تُقَامَ أَيُّ فَعَالِيَّةٍ رَسْمِيَّةٍ افْتِتَاحِيَّةٍ، وَسَتَنْطَلِقُ الْمُنَافَسَاتُ مُبَاشَرَةً فِي الْمَوْعِدِ الْمُحَدَّدِ.</p>
+            <p class="font-bold text-rose-900 bg-rose-100/70 border border-rose-300 rounded-xl px-3.5 py-2">⚠️ وَيُخْصَمُ مِنَ الْوَقْتِ الْمُخَصَّصِ لِلْمُشَارِكِ بِقَدْرِ مُدَّةِ تَأَخُّرِهِ، دُونَ تَمْدِيدٍ أَوْ تَعْوِيضٍ عَمَّا فَاتَهُ.</p>
+          </div>
+
+          <!-- Notice 2: Round 1 Writing & Punctuality Reminder -->
+          <div class="souq-inner-card rounded-2xl p-4 sm:p-5 space-y-2.5 text-sm leading-relaxed text-[#261B12]">
+            <p class="font-bold">✍️ نُذَكِّرُ جَمِيعَ الْمُشَارِكِينَ بِأَنَّ الْجَوْلَةَ الْأُولَى، وَهِيَ جَوْلَةٌ مُخَصَّصَةٌ لِلْكِتَابَةِ وَالْإِنْشَاءِ، سَتَنْطَلِقُ فِي الْمَوْعِدِ الْمُحَدَّدِ تَمَامًا، دُونَ أَيِّ تَأْخِيرٍ أَوْ انْتِظَارٍ.</p>
+            <p class="text-[#5C4B3B] font-semibold">⏰ وَنَظَرًا إِلَى طَبِيعَةِ الِاخْتِبَارِ وَارْتِبَاطِهِ بِوَقْتٍ مُحَدَّدٍ، فَإِنَّ أَيَّ تَأَخُّرٍ فِي الْحُضُورِ سَيُؤَدِّي إِلَى فَقْدَانِ الْمُشَارِكِ الْمُتَأَخِّرِ جُزْءًا مِنَ الْوَقْتِ الْمُخَصَّصِ لِلْإِجَابَةِ، دُونَ تَمْدِيدٍ لِمُدَّةِ الِاخْتِبَارِ.</p>
+            <p class="font-bold text-[#261B12] bg-[#F6F2E7] border border-[#C5A059]/50 rounded-xl px-3.5 py-2">⚠️ وَاللَّجْنَةُ الْمُنَظِّمَةُ غَيْرُ مَسْؤُولَةٍ عَنْ أَيِّ نَقْصٍ فِي وَقْتِ الْمُشَارَكَةِ نَاتِجٍ عَنِ التَّأَخُّرِ؛ لِذَلِكَ نَرْجُو الِالْتِزَامَ بِالْحُضُورِ فِي الْمَوْعِدِ الْمُحَدَّدِ.</p>
+          </div>
+
+          <!-- Notice 3: Registration Deadline & Breakfast Rule -->
+          <div class="rounded-2xl p-4 sm:p-5 bg-emerald-50/85 border-2 border-emerald-500/45 space-y-2.5 text-sm leading-relaxed text-[#261B12]">
+            <p class="font-bold text-emerald-950">📝 يُرْجَى مِنْ جَمِيعِ الْمُشَارِكِينَ إِتْمَامُ إِجْرَاءَاتِ التَّسْجِيلِ قَبْلَ السَّاعَةِ 9:30 صَبَاحًا.</p>
+            <p class="font-semibold text-emerald-950">🥞 سَيقَدَّمُ الفطور لِلْمُشَارِكِينَ الَّذِينَ يَصِلُونَ قَبْلَ السَّاعَةِ 8:45 صَبَاحًا، شَرِيطَةَ إِبْلَاغِ اللَّجْنَةِ الْمُنَظِّمَةِ مُسْبَقًا بِحاجتهم</p>
+            <p class="font-bold text-[#261B12] bg-white/80 border border-emerald-400/50 rounded-xl px-3.5 py-2">🤝 نَرْجُو مِنَ الْجَمِيعِ التَّقَيُّدَ بِهَذِهِ التَّعْلِيمَاتِ، وَالْحِرْصَ عَلَى الْحُضُورِ فِي الْمَوْعِدِ الْمُحَدَّدِ.</p>
           </div>
         </div>
       </div>
 
-      <!-- REGISTRATION FORM (No College Options Shown) -->
-      <form id="regForm" class="space-y-6">
-
-        <!-- STEP 01: Candidate Details -->
-        <div class="souq-card rounded-3xl p-5 sm:p-8 space-y-5">
-          <div class="flex items-center justify-between border-b border-[#C5A059]/30 pb-4">
-            <div class="flex items-center gap-3">
-              <span class="w-9 h-9 rounded-full bg-[#261B12] border border-[#C5A059] text-[#F9EBC3] font-latin font-extrabold flex items-center justify-center">01</span>
-              <div>
-                <h3 class="text-lg sm:text-xl font-bold text-[#261B12]">بيانات المشارك</h3>
-                <p class="text-xs text-[#9A7426] font-latin font-semibold">Step 1 • Candidate Information</p>
-              </div>
+      <!-- ==================== LIVE PROGRAM & PARTICIPANT UPDATES (PUBLIC BOARD) ==================== -->
+      <div id="liveProgramUpdatesSection" class="souq-card reveal-card rounded-3xl p-5 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#C5A059]/30 pb-4">
+          <div class="space-y-1">
+            <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-[#261B12] text-[#F9EBC3] text-[11px] font-bold">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
+              <span>تحديثات مباشرة من اللجنة المنظمة</span>
             </div>
-            <span class="px-3 py-1 rounded-full bg-[#F6F2E7] border border-[#C5A059]/60 text-xs text-[#261B12] font-latin font-semibold">Required</span>
+            <h3 class="font-calligraphy text-2xl sm:text-3xl font-bold text-[#261B12]">متابعة حالة الحضور والفطور والبرنامج</h3>
+            <p class="text-xs text-[#5C4B3B] font-latin">Live Program Stage, Arrival Check-in &amp; Breakfast Approval Updates</p>
           </div>
-
-          <div>
-            <label class="block text-sm font-bold text-[#261B12] mb-1.5">
-              اسم المشارك <span class="text-xs text-[#9A7426] font-latin">(Participant Name) *</span>
-            </label>
-            <input id="fName" type="text" required oninput="updateStepper()" placeholder="أدخل الاسم الكامل للمشارك..."
-              class="input-souq w-full rounded-xl px-4 py-3 text-base" />
+          <div class="flex items-center gap-2">
+            <span id="publicStageBadge" class="px-3.5 py-1.5 rounded-full bg-[#EFE9D8] border border-[#C5A059] text-xs font-bold text-[#261B12]">
+              التسجيل والوصول (قبل 9:30 ص)
+            </span>
           </div>
+        </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Live Admin Broadcast Banner -->
+        <div id="publicBroadcastBox" class="rounded-2xl p-4 bg-[#261B12] border border-[#C5A059] text-[#F9EBC3] flex flex-wrap items-center justify-between gap-3 shadow">
+          <div class="flex items-start gap-3">
+            <span class="w-8 h-8 rounded-full bg-[#C5A059]/25 border border-[#C5A059] flex items-center justify-center text-sm shrink-0">📢</span>
             <div>
-              <label class="block text-sm font-bold text-[#261B12] mb-1.5">
-                عمر المشارك <span class="text-xs text-[#9A7426] font-latin">(Age) *</span>
-              </label>
-              <input id="fAge" type="number" min="12" max="45" required oninput="updateStepper()" placeholder="مثال: 20"
-                class="input-souq w-full rounded-xl px-4 py-3 text-base font-latin" />
-            </div>
-            <div>
-              <label class="block text-sm font-bold text-[#261B12] mb-1.5">
-                رقم الواتساب <span class="text-xs text-[#9A7426] font-latin">(WhatsApp Optional)</span>
-              </label>
-              <input id="fPhone" type="tel" placeholder="+91 98765 43210" dir="ltr"
-                class="input-souq w-full rounded-xl px-4 py-3 text-base font-latin text-left" />
+              <div class="text-[11px] text-[#D4AF37] font-bold">إعلان مباشر من الإدارة</div>
+              <p id="publicBroadcastText" class="text-xs sm:text-sm font-semibold mt-0.5 leading-relaxed">
+                يُرْجَى مِنْ جَمِيعِ الْمُشَارِكِينَ إِتْمَامُ إِجْرَاءَاتِ التَّسْجِيلِ قَبْلَ السَّاعَةِ 9:30 صَبَاحًا، وَإِبْلَاغُ اللَّجْنَةِ بِطَلَبِ الْفُطُورِ قَبْلَ 8:45 صَبَاحًا.
+              </p>
             </div>
           </div>
+          <span id="publicBroadcastTime" class="text-[10px] font-latin text-[#F9EBC3]/75 shrink-0" dir="ltr">Live</span>
+        </div>
 
-          <div>
-            <label class="block text-sm font-bold text-[#261B12] mb-1.5">
-              الكلية <span class="text-xs text-[#9A7426] font-latin">(College) *</span>
-            </label>
-            <input id="fCollege" type="text" required oninput="updateStepper()" placeholder="أدخل اسم الكلية..."
-              class="input-souq w-full rounded-xl px-4 py-3 text-base" />
+        <!-- Live Summary Pills -->
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
+          <div class="souq-inner-card rounded-2xl p-3 sm:p-4 text-center">
+            <div class="text-[11px] text-[#5C4B3B] font-semibold">وصلوا للمقر • Arrived</div>
+            <div id="pubStatArrived" class="font-latin text-xl sm:text-2xl font-extrabold text-emerald-700 mt-1">0</div>
+          </div>
+          <div class="souq-inner-card rounded-2xl p-3 sm:p-4 text-center">
+            <div class="text-[11px] text-[#5C4B3B] font-semibold">اعتماد الفطور • Breakfast</div>
+            <div id="pubStatFood" class="font-latin text-xl sm:text-2xl font-extrabold text-[#9A7426] mt-1">0</div>
+          </div>
+          <div class="souq-inner-card rounded-2xl p-3 sm:p-4 text-center">
+            <div class="text-[11px] text-[#5C4B3B] font-semibold">أتمّوا التسجيل • Reg. Done</div>
+            <div id="pubStatRegDone" class="font-latin text-xl sm:text-2xl font-extrabold text-[#261B12] mt-1">0</div>
           </div>
         </div>
 
-        <!-- STEP 02: Payment QR & UPI -->
-        <div class="souq-card rounded-3xl p-5 sm:p-8">
-          <div class="flex items-center justify-between border-b border-[#C5A059]/30 pb-4 mb-6">
-            <div class="flex items-center gap-3">
-              <span class="w-9 h-9 rounded-full bg-[#261B12] border border-[#C5A059] text-[#F9EBC3] font-latin font-extrabold flex items-center justify-center">02</span>
-              <div>
-                <h3 class="text-lg sm:text-xl font-bold text-[#261B12]">دفع رسوم الاشتراك (₹50)</h3>
-                <p class="text-xs text-[#9A7426] font-latin font-semibold">Step 2 • Scan QR or Pay via UPI</p>
-              </div>
+        <!-- Private Participant Status Lookup (By Registration ID or Phone Number Only) -->
+        <div class="space-y-3">
+          <form id="publicLookupForm" onsubmit="event.preventDefault(); checkPersonalStatus();" class="flex flex-wrap items-center justify-between gap-2.5">
+            <input id="publicStatusSearch" type="text" dir="ltr" placeholder="أدخل رقم التسجيل (ARB-2026-XXXX) أو رقم الهاتف للتحقق..."
+              class="input-souq rounded-full px-4 py-2.5 text-xs sm:text-sm flex-1 min-w-[220px] text-right" />
+            <div class="flex items-center gap-2">
+              <button type="submit" class="btn-espresso px-5 py-2.5 rounded-full text-xs font-bold whitespace-nowrap">
+                تحقق من حالتي
+              </button>
+              <button id="publicClearLookupBtn" type="button" onclick="clearPersonalLookup()" class="hidden souq-pill px-3.5 py-2.5 rounded-full text-xs font-semibold whitespace-nowrap">
+                مسح
+              </button>
+              <a id="publicWaGroupBtn" href="https://chat.whatsapp.com/GxJaQ2wfUhtAfxUHew78By?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer"
+                class="px-4 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow transition whitespace-nowrap">
+                <span>مجموعة المشاركين (واتساب)</span>
+              </a>
             </div>
-            <span class="px-3 py-1 rounded-full bg-[#261B12] text-[#F9EBC3] border border-[#C5A059] text-xs font-latin font-extrabold">₹50 INR</span>
+          </form>
+          <div id="publicLookupHint" class="souq-inner-card rounded-2xl p-4 text-center text-xs text-[#5C4B3B] leading-relaxed">
+            🔒 حفاظاً على خصوصية المشاركين، لا تُعرض البيانات الشخصية للعموم. أدخل <span class="font-bold text-[#261B12]">رقم التسجيل</span> أو <span class="font-bold text-[#261B12]">رقم الهاتف المسجل</span> ثم اضغط «تحقق من حالتي».
           </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-            <div class="text-center">
-              <div class="bg-white p-4 rounded-2xl inline-block border-2 border-[#C5A059]/60 shadow-md">
-                <div id="upiQrBox" class="qr-box"></div>
-              </div>
-              <p class="text-[11px] text-[#5C4B3B] mt-2.5 font-latin font-medium">GPay • PhonePe • Paytm • BHIM</p>
-            </div>
-
-            <div class="souq-inner-card rounded-2xl p-4 sm:p-5 space-y-4 text-center md:text-right">
-              <div class="space-y-2">
-                <div class="text-xs text-[#5C4B3B] font-semibold">معرف الدفع / Official UPI ID (Althaf Ansar)</div>
-                <div class="flex flex-wrap items-center justify-center md:justify-start gap-2" dir="ltr">
-                  <span class="font-latin text-sm sm:text-base font-bold text-[#261B12] bg-[#F6F2E7] px-3 py-1.5 rounded-lg border border-[#C5A059]/50">althafansar55@okaxis</span>
-                  <button type="button" onclick="copyText('althafansar55@okaxis', 'تم نسخ معرف UPI')"
-                    class="px-3 py-1.5 rounded-lg bg-[#261B12] text-[#F9EBC3] border border-[#C5A059] font-bold text-xs font-latin transition min-h-[36px]">
-                    Copy UPI
-                  </button>
-                </div>
-                <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 text-xs text-[#5C4B3B] pt-1">
-                  <span>رقم الدفع / Phone:</span>
-                  <span class="font-latin text-[#261B12] font-bold" dir="ltr">+91 90725 84470</span>
-                  <button type="button" onclick="copyText('+91 90725 84470', 'تم نسخ الرقم +91 90725 84470')"
-                    class="souq-pill px-2.5 py-1 rounded-full text-[11px] font-latin font-semibold">
-                    Copy
-                  </button>
-                </div>
-              </div>
-
-              <div class="flex flex-wrap justify-center md:justify-start gap-2.5">
-                <a id="upiDeepLink" href="#" class="btn-espresso px-4 py-2.5 rounded-full text-xs font-latin">
-                  Open UPI App (₹50)
-                </a>
-                <button type="button" onclick="downloadQr('upiQrBox', 'al-arabi-upi-50-qr.png')"
-                  class="souq-pill px-4 py-2.5 rounded-full text-xs font-latin font-semibold">
-                  Download QR
-                </button>
-              </div>
-
-              <div class="pt-3 border-t border-[#C5A059]/30 flex items-center justify-between text-xs text-[#5C4B3B]">
-                <span>للاستفسار (Inquiries):</span>
-                <span class="font-latin font-bold text-[#261B12]" dir="ltr">8590409367</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- STEP 03: Screenshot Upload -->
-        <div class="souq-card rounded-3xl p-5 sm:p-8 space-y-4">
-          <div class="flex items-center justify-between border-b border-[#C5A059]/30 pb-4">
-            <div class="flex items-center gap-3">
-              <span class="w-9 h-9 rounded-full bg-[#261B12] border border-[#C5A059] text-[#F9EBC3] font-latin font-extrabold flex items-center justify-center">03</span>
-              <div>
-                <h3 class="text-lg sm:text-xl font-bold text-[#261B12]">إرفاق لقطة شاشة الدفع</h3>
-                <p class="text-xs text-[#9A7426] font-latin font-semibold">Step 3 • Attach ₹50 Payment Screenshot *</p>
-              </div>
-            </div>
-          </div>
-
-          <label id="dropZone" for="fScreenshot"
-            class="flex flex-col items-center justify-center w-full min-h-[160px] rounded-2xl border-2 border-dashed border-[#C5A059] bg-[#FFFFFF] hover:bg-[#F6F2E7]/60 cursor-pointer transition p-5 text-center">
-            <div id="uploadPlaceholder" class="space-y-2">
-              <div class="w-12 h-12 rounded-full bg-[#261B12] text-[#F9EBC3] border border-[#C5A059] flex items-center justify-center mx-auto">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-              </div>
-              <p class="text-sm font-bold text-[#261B12]">اضغط هنا لرفع صورة إيصال الدفع (₹50)</p>
-              <p class="text-xs text-[#5C4B3B] font-latin">Click or drag &amp; drop PNG / JPG screenshot</p>
-            </div>
-            <div id="uploadPreviewWrap" class="hidden w-full flex flex-col items-center gap-2">
-              <img id="uploadPreviewImg" src="" alt="Payment Screenshot Preview" class="max-h-52 rounded-xl border-2 border-[#C5A059] object-contain shadow-md" />
-              <span id="uploadFileName" class="text-xs text-[#261B12] font-latin font-bold"></span>
-            </div>
-            <input id="fScreenshot" type="file" accept="image/*" class="hidden" />
-          </label>
-        </div>
-
-        <!-- STEP 04: Submit & Reveal Pass -->
-        <button type="submit" id="submitBtn" class="btn-espresso w-full py-4 rounded-full text-base sm:text-lg flex items-center justify-center gap-2.5 transition-all">
-          <span class="text-[#D4AF37]">✦</span>
-          <span id="submitBtnText">04 • تأكيد التسجيل وإصدار البطاقة الذهبية</span>
-          <span class="font-latin text-xs opacity-85">(Submit &amp; Get Pass)</span>
-        </button>
-        <div id="regSuccessBanner" class="hidden rounded-2xl p-4 bg-emerald-50 border-2 border-emerald-500/40 text-emerald-950 text-center space-y-1">
-          <div class="font-bold text-sm sm:text-base">✓ تم استلام تسجيلك بنجاح!</div>
-          <p class="text-xs text-emerald-900">تم قفل زر الإرسال لمنع التكرار. بطاقتك الذهبية ورابط الانضمام لمجموعة الواتساب ظاهران بالأسفل.</p>
-        </div>
-      </form>
-
-      <!-- Digital Pass Card -->
-      <div id="successPassCard" class="hidden">
-        <div class="souq-card rounded-3xl p-7 sm:p-9 text-center space-y-4">
-          <div class="w-14 h-14 rounded-full bg-[#261B12] border-2 border-[#C5A059] text-[#F9EBC3] flex items-center justify-center mx-auto shadow-md">
-            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-          </div>
-          <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#261B12] text-[#F9EBC3] text-xs font-latin font-bold">
-            <span class="text-[#D4AF37]">✦</span>
-            <span>Official Championship Pass</span>
-          </div>
-          <h4 class="font-calligraphy text-3xl sm:text-4xl font-bold text-[#261B12]">بطاقة مشارك — العربي ٢٠٢٦</h4>
-          <p class="text-xs text-[#5C4B3B]">تمت المزامنة الفورية مع إدارة البرنامج بنجاح.</p>
-          <div class="souq-inner-card rounded-2xl p-4 max-w-md mx-auto space-y-3">
-            <div>
-              <div class="text-[11px] text-[#9A7426] font-bold">رقم التسجيل / Candidate ID</div>
-              <div id="passCode" class="font-latin text-2xl font-extrabold text-[#261B12] tracking-widest mt-1">ARB-2026-0001</div>
-              <div id="passDetails" class="text-sm text-[#5C4B3B] font-semibold mt-1.5"></div>
-            </div>
-            <div class="pt-2 border-t border-[#C5A059]/25 flex flex-col items-center gap-1.5">
-              <div id="passQrBox" class="qr-box p-2 bg-white rounded-xl border border-[#C5A059]/40"></div>
-              <span class="text-[10px] text-[#5C4B3B] font-latin">Scan at Championship Check-in Desk</span>
-            </div>
-          </div>
-          <div id="passWaGroupBox" class="no-print rounded-2xl p-4 sm:p-5 max-w-md mx-auto bg-emerald-50 border-2 border-emerald-500/40 space-y-2.5 text-center">
-            <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-emerald-700 text-white text-[11px] font-latin font-bold">
-              <span>●</span>
-              <span>Registered Participants Only</span>
-            </div>
-            <h5 class="text-base sm:text-lg font-bold text-emerald-950">انضم إلى مجموعة المشاركين الرسمية</h5>
-            <p class="text-xs text-emerald-900/85 leading-relaxed">
-              هذا الرابط مخصص للمسجلين فقط. انضم الآن إلى مجموعة الواتساب لمتابعة التعليمات وإعلانات المسابقة.
-            </p>
-            <a id="passWaGroupBtn" href="https://chat.whatsapp.com/GxJaQ2wfUhtAfxUHew78By?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer"
-              class="w-full py-3 px-5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm inline-flex items-center justify-center gap-2 shadow-md transition">
-              <span>انضم إلى مجموعة الواتساب الآن</span>
-              <span class="font-latin text-xs opacity-90">(Join Group)</span>
-            </a>
-          </div>
-          <div class="no-print flex flex-wrap items-center justify-center gap-2.5 pt-2">
-            <button type="button" onclick="window.print()" class="btn-espresso px-4 py-2 rounded-xl text-xs sm:text-sm inline-flex items-center gap-1.5">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-              <span>طباعة / حفظ البطاقة</span>
-            </button>
-            <button type="button" onclick="sharePassWhatsApp()" class="souq-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-1.5">
-              <span>مشاركة عبر واتساب</span>
-            </button>
+          <div id="publicLiveStatusList" class="grid grid-cols-1 gap-3"></div>
+          <div id="publicLiveStatusEmpty" class="hidden text-center py-6 px-4 text-xs text-[#5C4B3B] souq-inner-card rounded-2xl">
+            لم يتم العثور على مشارك بهذا الرقم. يُرجى التأكد من إدخال رقم التسجيل الكامل (مثل <span class="font-latin font-bold" dir="ltr">ARB-2026-1043</span>) أو رقم الهاتف المسجل.
           </div>
         </div>
       </div>
@@ -861,17 +823,17 @@
 
           <div class="faq-item souq-inner-card rounded-2xl p-4 cursor-pointer" onclick="this.classList.toggle('open')">
             <div class="flex items-center justify-between gap-3">
-              <span class="text-sm font-bold text-[#261B12]">٢. كيف يتم تأكيد التسجيل بعد دفع رسوم الاشتراك (₹50)؟</span>
+              <span class="text-sm font-bold text-[#261B12]">٢. متى يبدأ البرنامج وما هي شروط الفطور والتسجيل؟</span>
               <svg class="faq-chevron w-4 h-4 text-[#9A7426] transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
             </div>
             <div class="faq-body text-xs sm:text-sm text-[#5C4B3B] leading-relaxed">
-              <p class="pt-2.5 border-t border-[#C5A059]/20 mt-2.5">بعد تحويل مبلغ ₹50 عبر رمز UPI وإرفاق لقطة شاشة الدفع في النموذج، تظهر لك بطاقة المشارك فوراً برقمك التسلسلي، وتقوم اللجنة بمراجعتها واعتمادها مباشرة عبر لوحة الإدارة.</p>
+              <p class="pt-2.5 border-t border-[#C5A059]/20 mt-2.5">يُرجى إتمام إجراءات التسجيل قبل الساعة 9:30 صباحاً، وتنطلق الجولة الأولى مباشرة دون فعالية افتتاحية رسمية. كما يُقدَّم الفطور للواصلين قبل الساعة 8:45 صباحاً بشرط إبلاغ اللجنة المنظمة مسبقاً.</p>
             </div>
           </div>
 
           <div class="faq-item souq-inner-card rounded-2xl p-4 cursor-pointer" onclick="this.classList.toggle('open')">
             <div class="flex items-center justify-between gap-3">
-              <span class="text-sm font-bold text-[#261B12]">٣. لمن أتواصل في حال وجود استفسار أو مشكلة تقنية؟</span>
+              <span class="text-sm font-bold text-[#261B12]">٣. لمن أتواصل في حال وجود استفسار أو لإبلاغ اللجنة بطلب الفطور؟</span>
               <svg class="faq-chevron w-4 h-4 text-[#9A7426] transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
             </div>
             <div class="faq-body text-xs sm:text-sm text-[#5C4B3B] leading-relaxed">
@@ -914,34 +876,108 @@
 
       <!-- Authenticated Admin Content -->
       <div id="adminDashboardContent" class="hidden space-y-6">
+        <!-- Live Stats Cards -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="souq-card rounded-2xl p-5">
-            <div class="text-xs text-[#5C4B3B] font-semibold">إجمالي المسجلين • Total</div>
+            <div class="text-xs text-[#5C4B3B] font-semibold">إجمالي المشاركين • Total</div>
             <div id="statTotal" class="font-latin text-3xl font-extrabold text-[#261B12] mt-1">0</div>
           </div>
           <div class="souq-card rounded-2xl p-5">
-            <div class="text-xs text-emerald-800 font-semibold">تم التحقق • Verified</div>
-            <div id="statVerified" class="font-latin text-3xl font-extrabold text-emerald-700 mt-1">0</div>
+            <div class="text-xs text-emerald-800 font-semibold">الحضور • Arrived</div>
+            <div id="statArrived" class="font-latin text-3xl font-extrabold text-emerald-700 mt-1">0</div>
           </div>
           <div class="souq-card rounded-2xl p-5">
-            <div class="text-xs text-[#9A7426] font-semibold">قيد المراجعة • Pending</div>
-            <div id="statPending" class="font-latin text-3xl font-extrabold text-[#9A7426] mt-1">0</div>
+            <div class="text-xs text-[#9A7426] font-semibold">اعتماد الفطور • Food Approved</div>
+            <div id="statFoodApproved" class="font-latin text-3xl font-extrabold text-[#9A7426] mt-1">0</div>
           </div>
           <div class="souq-card rounded-2xl p-5">
-            <div class="text-xs text-[#5C4B3B] font-semibold">إجمالي الرسوم • Revenue</div>
-            <div id="statRevenue" class="font-latin text-3xl font-extrabold text-[#261B12] mt-1">₹0</div>
+            <div class="text-xs text-[#5C4B3B] font-semibold">إتمام التسجيل • Reg. Done</div>
+            <div id="statRegDone" class="font-latin text-3xl font-extrabold text-[#261B12] mt-1">0</div>
           </div>
         </div>
 
+        <!-- Live Program Stage & Broadcast Control Panel -->
+        <div class="souq-card rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#C5A059]/30 pb-3.5">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-full bg-[#261B12] border border-[#C5A059] text-[#F9EBC3] flex items-center justify-center text-sm">📢</span>
+              <div>
+                <h4 class="text-base sm:text-lg font-bold text-[#261B12]">التحديث المباشر للبرنامج والإعلانات</h4>
+                <p class="text-xs text-[#9A7426] font-latin font-semibold">Publish Live Program Stage &amp; Broadcast Updates to Public Board</p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-400 text-[11px] font-latin font-bold">Live Sync Ready</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-[#261B12] mb-1">المرحلة الحالية للبرنامج</label>
+              <select id="adminProgramStage" class="input-souq w-full rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold">
+                <option value="التسجيل والوصول (قبل 9:30 ص)">التسجيل والوصول (قبل 9:30 ص)</option>
+                <option value="تقديم الفطور للواصلين (قبل 8:45 ص)">تقديم الفطور للواصلين (قبل 8:45 ص)</option>
+                <option value="الجولة الأولى: الكتابة والإنشاء (9:30 – 11:00)">الجولة الأولى: الكتابة والإنشاء (9:30 – 11:00)</option>
+                <option value="الجولة الثانية (11:15 – 12:15)">الجولة الثانية (11:15 – 12:15)</option>
+                <option value="وجبة الغداء وصلاة الظهر (12:20 – 1:30)">وجبة الغداء وصلاة الظهر (12:20 – 1:30)</option>
+                <option value="إعلان نتائج الجولات التمهيدية (1:30)">إعلان نتائج الجولات التمهيدية (1:30)</option>
+                <option value="الجولة النهائية (1:45 – 3:15)">الجولة النهائية (1:45 – 3:15)</option>
+                <option value="إعلان النتائج وتوزيع الجوائز (3:30 – 4:15)">إعلان النتائج وتوزيع الجوائز (3:30 – 4:15)</option>
+              </select>
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-xs font-bold text-[#261B12] mb-1">نص الإعلان المباشر للجمهور والمشاركين</label>
+              <div class="flex flex-wrap sm:flex-nowrap gap-2">
+                <input id="adminBroadcastMsg" type="text" placeholder="اكتب تحديثاً مباشراً يظهر في الصفحة الرئيسية والشريط العلوي..."
+                  class="input-souq w-full rounded-xl px-4 py-2.5 text-xs sm:text-sm" />
+                <button type="button" onclick="publishLiveProgramUpdate()" class="btn-espresso px-5 py-2.5 rounded-xl text-xs whitespace-nowrap shrink-0">
+                  نشر التحديث المباشر
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <span class="text-[11px] text-[#5C4B3B] font-semibold">اختصارات سريعة:</span>
+            <button type="button" onclick="applyQuickBroadcast('تقديم الفطور للواصلين (قبل 8:45 ص)', '🥞 الفطور متاح الآن للواصلين قبل الساعة 8:45 ص ممن أبلغوا اللجنة مسبقاً.')" class="souq-pill px-3 py-1 rounded-full text-[11px] font-semibold">🥞 تنبيه الفطور</button>
+            <button type="button" onclick="applyQuickBroadcast('التسجيل والوصول (قبل 9:30 ص)', '📝 يرجى إتمام إجراءات التسجيل والحضور قبل الساعة 9:30 صباحاً تماماً.')" class="souq-pill px-3 py-1 rounded-full text-[11px] font-semibold">📝 إتمام التسجيل</button>
+            <button type="button" onclick="applyQuickBroadcast('الجولة الأولى: الكتابة والإنشاء (9:30 – 11:00)', '✍️ انطلقت الجولة الأولى الآن في تمام 9:30 صباحاً — بالتوفيق لجميع المشاركين.')" class="souq-pill px-3 py-1 rounded-full text-[11px] font-semibold">✍️ بدء الجولة الأولى</button>
+            <button type="button" onclick="applyQuickBroadcast('إعلان نتائج الجولات التمهيدية (1:30)', '📢 سيتم إعلان نتائج الجولات التمهيدية الآن في تمام الساعة 1:30 ظهراً.')" class="souq-pill px-3 py-1 rounded-full text-[11px] font-semibold">📢 إعلان النتائج</button>
+          </div>
+        </div>
+
+        <!-- Quick Add Participant in Admin -->
+        <div class="souq-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-sm sm:text-base font-bold text-[#261B12]">+ إضافة مشارك / تسجيل ميداني سريع</h4>
+            <span class="text-[11px] text-[#5C4B3B] font-latin">Quick Add Participant</span>
+          </div>
+          <form id="adminAddParticipantForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
+            <input id="admNewName" type="text" required placeholder="اسم المشارك *" class="input-souq rounded-xl px-3.5 py-2 text-xs sm:text-sm lg:col-span-2" />
+            <input id="admNewCollege" type="text" required placeholder="الكلية *" class="input-souq rounded-xl px-3.5 py-2 text-xs sm:text-sm" />
+            <input id="admNewPhone" type="tel" placeholder="رقم الواتساب" dir="ltr" class="input-souq rounded-xl px-3.5 py-2 text-xs sm:text-sm font-latin text-left" />
+            <select id="admNewFood" class="input-souq rounded-xl px-3 py-2 text-xs font-semibold">
+              <option value="none">بدون طلب فطور</option>
+              <option value="requested">طلب فطور (بانتظار)</option>
+              <option value="approved">فطور معتمد ✓</option>
+            </select>
+            <button type="submit" class="btn-espresso rounded-xl px-4 py-2 text-xs font-bold">+ إضافة</button>
+          </form>
+        </div>
+
+        <!-- Search, Filters & Actions Bar -->
         <div class="souq-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex flex-wrap items-center gap-2.5 flex-1 min-w-[240px]">
+          <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[240px]">
             <input id="adminSearch" type="text" oninput="renderAdmin()" placeholder="ابحث بالاسم أو الكلية أو الكود..."
-              class="input-souq rounded-full px-4 py-2 text-base sm:text-sm flex-1 min-w-[180px]" />
-            <select id="adminStatusFilter" onchange="renderAdmin()" class="input-souq rounded-full px-3.5 py-2 text-base sm:text-sm font-latin">
-              <option value="all">All Status</option>
-              <option value="pending">Pending</option>
-              <option value="verified">Verified</option>
-              <option value="rejected">Rejected</option>
+              class="input-souq rounded-full px-4 py-2 text-sm flex-1 min-w-[170px]" />
+            <select id="adminArrivalFilter" onchange="renderAdmin()" class="input-souq rounded-full px-3 py-2 text-xs font-latin font-semibold">
+              <option value="all">Arrival: All</option>
+              <option value="arrived">Arrived ✓</option>
+              <option value="pending">Not Arrived</option>
+            </select>
+            <select id="adminFoodFilter" onchange="renderAdmin()" class="input-souq rounded-full px-3 py-2 text-xs font-latin font-semibold">
+              <option value="all">Food: All</option>
+              <option value="approved">Food Approved</option>
+              <option value="requested">Food Requested</option>
+              <option value="none">No Food</option>
             </select>
           </div>
           <div class="flex flex-wrap items-center gap-2">
@@ -966,7 +1002,7 @@
         <!-- Mobile Card List -->
         <div id="adminMobileCards" class="md:hidden space-y-3"></div>
 
-        <!-- Desktop Table (College column removed) -->
+        <!-- Desktop Table -->
         <div class="hidden md:block souq-card rounded-2xl overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-right text-sm">
@@ -974,10 +1010,11 @@
                 <tr>
                   <th class="py-3.5 px-4 font-latin"># / ID</th>
                   <th class="py-3.5 px-4">اسم المشارك</th>
-                  <th class="py-3.5 px-4">العمر</th>
                   <th class="py-3.5 px-4">الكلية</th>
-                  <th class="py-3.5 px-4">الإيصال</th>
-                  <th class="py-3.5 px-4">الحالة</th>
+                  <th class="py-3.5 px-4">الحضور (Arrival)</th>
+                  <th class="py-3.5 px-4">الفطور (Food)</th>
+                  <th class="py-3.5 px-4">التسجيل (Reg)</th>
+                  <th class="py-3.5 px-4">ملاحظة حية</th>
                   <th class="py-3.5 px-4 text-left">إجراءات</th>
                 </tr>
               </thead>
@@ -1026,28 +1063,16 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="max-w-md mx-auto">
           <div class="souq-inner-card rounded-2xl p-6 text-center space-y-4">
-            <div class="text-xs text-[#9A7426] font-latin uppercase tracking-wider font-bold">Program Registration Link</div>
-            <h4 class="font-calligraphy text-2xl font-bold text-[#261B12]">سجّل الآن في مسابقة العربي</h4>
+            <div class="text-xs text-[#9A7426] font-latin uppercase tracking-wider font-bold">Program Schedule &amp; Live Updates Portal</div>
+            <h4 class="font-calligraphy text-2xl font-bold text-[#261B12]">بوابة مسابقة العربي والتحديثات المباشرة</h4>
             <div class="bg-white p-4 rounded-2xl inline-block border border-[#C5A059]/50 shadow">
               <div id="portalQrBox" class="qr-box"></div>
             </div>
             <p id="portalUrlLabel" class="text-xs font-latin text-[#5C4B3B] break-all" dir="ltr">https://alarabidh.vercel.app/</p>
-            <button onclick="downloadQr('portalQrBox', 'al-arabi-registration-qr.png')" class="btn-espresso px-5 py-2.5 rounded-full text-xs font-latin">
-              Download Registration QR (PNG)
-            </button>
-          </div>
-
-          <div class="souq-inner-card rounded-2xl p-6 text-center space-y-4">
-            <div class="text-xs text-emerald-800 font-latin uppercase tracking-wider font-bold">Fixed ₹50 Registration Fee</div>
-            <h4 class="font-calligraphy text-2xl font-bold text-[#261B12]">دفع رسوم الاشتراك (₹50)</h4>
-            <div class="bg-white p-4 rounded-2xl inline-block border border-[#C5A059]/50 shadow">
-              <div id="studioUpiQrBox" class="qr-box"></div>
-            </div>
-            <p class="text-xs font-latin text-[#5C4B3B]" dir="ltr">UPI: althafansar55@okaxis (Althaf Ansar) • ₹50</p>
-            <button onclick="downloadQr('studioUpiQrBox', 'al-arabi-upi-50-qr.png')" class="souq-pill px-5 py-2.5 rounded-full text-xs font-latin font-semibold">
-              Download Payment QR (PNG)
+            <button onclick="downloadQr('portalQrBox', 'al-arabi-program-qr.png')" class="btn-espresso px-5 py-2.5 rounded-full text-xs font-latin">
+              Download Program QR (PNG)
             </button>
           </div>
         </div>
@@ -1064,17 +1089,6 @@
       <div class="text-[10px] text-[#F9EBC3]/75 leading-tight">شاركنا فكرتك</div>
     </div>
   </button>
-
-  <!-- Screenshot Inspector Modal -->
-  <div id="imgModal" class="hidden fixed inset-0 z-50 bg-[#261B12]/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeImgModal()">
-    <div class="souq-card rounded-2xl max-w-lg w-full p-4 space-y-3" onclick="event.stopPropagation()">
-      <div class="flex items-center justify-between">
-        <h4 id="imgModalTitle" class="text-sm font-bold text-[#261B12]">إيصال الدفع</h4>
-        <button onclick="closeImgModal()" class="text-[#261B12] hover:text-[#9A7426] text-lg px-2">✕</button>
-      </div>
-      <img id="imgModalSrc" src="" alt="Receipt" class="w-full max-h-[70vh] object-contain rounded-xl bg-[#F6F2E7]" />
-    </div>
-  </div>
 
   <!-- Firebase Live Config Modal -->
   <div id="fbModal" class="hidden fixed inset-0 z-50 bg-[#261B12]/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeFirebaseModal()">
@@ -1168,28 +1182,42 @@
 
   <script>
     const STORAGE_KEY = 'al_arabi_2026_candidates_v2';
+    const PROGRAM_LIVE_KEY = 'al_arabi_2026_program_live_v1';
     const FB_CONFIG_KEY = 'al_arabi_2026_fb_config';
     const ADMIN_SESSION_KEY = 'al_arabi_admin_auth';
     const ADMIN_EMAIL = 'alarabi@dh';
     const ADMIN_PASS = '8606971566';
-    const UPI_URI = 'upi://pay?pa=althafansar55@okaxis&pn=Althaf%20Ansar&aid=uGICAgMCE3ojdRQ&am=50&cu=INR&tn=Al-Arabi%20Registration';
 
     let candidates = [];
-    let currentScreenshotData = '';
+    let programLiveState = {
+      stage: 'التسجيل والوصول (قبل 9:30 ص)',
+      message: 'يُرْجَى مِنْ جَمِيعِ الْمُشَارِكِينَ إِتْمَامُ إِجْرَاءَاتِ التَّسْجِيلِ قَبْلَ السَّاعَةِ 9:30 صَبَاحًا، وَإِبْلَاغُ اللَّجْنَةِ بِطَلَبِ الْفُطُورِ قَبْلَ 8:45 صَبَاحًا.',
+      updatedAt: new Date().toISOString()
+    };
+
     const WA_GROUP_LINK = 'https://chat.whatsapp.com/GxJaQ2wfUhtAfxUHew78By?s=cl&p=a&iam=2';
-    let isSubmitting = false;
-    let isRegistrationLocked = false;
     let bc = null;
     try { bc = new BroadcastChannel('al_arabi_live_sync_v2'); } catch (e) {}
 
     const SAMPLE_CANDIDATES = [
-      { id: 'ARB-2026-1043', name: 'سلمان الفارسي', age: 20, college: 'كلية الدعوة والحضارة', phone: '+91 99470 55667', status: 'verified', screenshot: '', createdAt: '2026-11-18T10:30:00Z' },
-      { id: 'ARB-2026-1042', name: 'عبد الله فرحان', age: 19, college: 'كلية الشريعة وأصول الدين', phone: '+91 97450 33445', status: 'pending', screenshot: '', createdAt: '2026-11-18T10:05:00Z' },
-      { id: 'ARB-2026-1041', name: 'محمد أنس الهدوي', age: 21, college: 'كلية اللغات والآداب', phone: '+91 98460 11223', status: 'verified', screenshot: '', createdAt: '2026-11-18T09:15:00Z' }
+      { id: 'ARB-2026-1043', name: 'سلمان الفارسي', age: 20, college: 'كلية الدعوة والحضارة', phone: '+91 99470 55667', status: 'verified', arrived: true, arrivalTime: '08:25 AM', foodStatus: 'approved', regCompleted: true, liveNote: 'وصل قبل 8:45 ص', createdAt: '2026-12-19T02:55:00Z' },
+      { id: 'ARB-2026-1042', name: 'عبد الله فرحان', age: 19, college: 'كلية الشريعة وأصول الدين', phone: '+91 97450 33445', status: 'pending', arrived: false, arrivalTime: '', foodStatus: 'requested', regCompleted: false, liveNote: 'أبلغ عن طلب الفطور', createdAt: '2026-12-19T02:35:00Z' },
+      { id: 'ARB-2026-1041', name: 'محمد أنس الهدوي', age: 21, college: 'كلية اللغات والآداب', phone: '+91 98460 11223', status: 'verified', arrived: true, arrivalTime: '08:40 AM', foodStatus: 'approved', regCompleted: true, liveNote: 'مكتمل التسجيل والفطور', createdAt: '2026-12-19T02:15:00Z' }
     ];
 
+    function normalizeCandidate(c) {
+      return {
+        ...c,
+        arrived: Boolean(c.arrived),
+        arrivalTime: c.arrivalTime || '',
+        foodStatus: c.foodStatus || 'none',
+        regCompleted: c.regCompleted !== undefined ? Boolean(c.regCompleted) : (c.status === 'verified'),
+        liveNote: c.liveNote || ''
+      };
+    }
+
     function updateCountdown() {
-      const target = new Date('2026-12-19T09:00:00+05:30').getTime();
+      const target = new Date('2026-12-19T09:30:00+05:30').getTime();
       const diff = Math.max(0, target - Date.now());
       const d = Math.floor(diff / 86400000);
       const h = Math.floor((diff % 86400000) / 3600000);
@@ -1214,25 +1242,85 @@
 
     function updateLiveTicker() {
       const el = document.getElementById('liveTickerText');
-      if (!el || candidates.length === 0) return;
-      const latest = candidates[0];
-      el.textContent = `آخر تسجيل مباشر: ${latest.name}${latest.college ? ' (' + latest.college + ')' : ''} • ${latest.id} — إجمالي المسجلين: ${candidates.length}`;
+      if (!el) return;
+      if (programLiveState && programLiveState.message) {
+        el.textContent = `${programLiveState.stage} — ${programLiveState.message}`;
+      }
+    }
+
+    function loadProgramLiveState() {
+      try {
+        const raw = localStorage.getItem(PROGRAM_LIVE_KEY);
+        if (raw) {
+          programLiveState = { ...programLiveState, ...JSON.parse(raw) };
+        }
+      } catch (e) {}
+      renderProgramLiveState();
+    }
+
+    function renderProgramLiveState() {
+      const stageBadge = document.getElementById('publicStageBadge');
+      const msgEl = document.getElementById('publicBroadcastText');
+      const timeEl = document.getElementById('publicBroadcastTime');
+      const admStage = document.getElementById('adminProgramStage');
+      const admMsg = document.getElementById('adminBroadcastMsg');
+
+      if (stageBadge) stageBadge.textContent = programLiveState.stage || '';
+      if (msgEl) msgEl.textContent = programLiveState.message || '';
+      if (timeEl && programLiveState.updatedAt) {
+        try {
+          timeEl.textContent = new Date(programLiveState.updatedAt).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+        } catch (e) { timeEl.textContent = 'Live'; }
+      }
+      if (admStage && programLiveState.stage) admStage.value = programLiveState.stage;
+      if (admMsg && programLiveState.message) admMsg.value = programLiveState.message;
+      updateLiveTicker();
+    }
+
+    async function saveProgramLiveState(broadcast = true) {
+      try { localStorage.setItem(PROGRAM_LIVE_KEY, JSON.stringify(programLiveState)); } catch (e) {}
+      if (broadcast && bc) bc.postMessage({ type: 'SYNC_PROGRAM_LIVE', data: programLiveState });
+      renderProgramLiveState();
+      if (window.__fbSaveProgramLive) {
+        try { await window.__fbSaveProgramLive(programLiveState); } catch (e) {}
+      }
+    }
+
+    function publishLiveProgramUpdate() {
+      const stage = document.getElementById('adminProgramStage')?.value || programLiveState.stage;
+      const message = (document.getElementById('adminBroadcastMsg')?.value || '').trim();
+      if (!message) {
+        showToast('يرجى كتابة نص الإعلان المباشر أولاً', 'error');
+        return;
+      }
+      programLiveState = { stage, message, updatedAt: new Date().toISOString() };
+      saveProgramLiveState(true);
+      showToast('تم نشر التحديث المباشر للبرنامج', 'success');
+    }
+
+    function applyQuickBroadcast(stage, message) {
+      const stageEl = document.getElementById('adminProgramStage');
+      const msgEl = document.getElementById('adminBroadcastMsg');
+      if (stageEl) stageEl.value = stage;
+      if (msgEl) msgEl.value = message;
+      publishLiveProgramUpdate();
     }
 
     function loadCandidates() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
-          candidates = JSON.parse(raw);
+          candidates = JSON.parse(raw).map(normalizeCandidate);
         } else {
-          candidates = [...SAMPLE_CANDIDATES];
+          candidates = SAMPLE_CANDIDATES.map(normalizeCandidate);
           saveCandidates(false);
         }
       } catch (e) {
-        candidates = [...SAMPLE_CANDIDATES];
+        candidates = SAMPLE_CANDIDATES.map(normalizeCandidate);
       }
       sortCandidatesChronologically();
       updateLiveTicker();
+      renderPublicLiveStatus();
       renderAdmin();
     }
 
@@ -1241,6 +1329,7 @@
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(candidates)); } catch (e) {}
       if (broadcast && bc) bc.postMessage({ type: 'SYNC_CANDIDATES', data: candidates });
       updateLiveTicker();
+      renderPublicLiveStatus();
       renderAdmin();
     }
 
@@ -1252,11 +1341,17 @@
           renderRecommendations();
         }
         if (ev.data && ev.data.type === 'SYNC_CANDIDATES') {
-          candidates = ev.data.data;
+          candidates = ev.data.data.map(normalizeCandidate);
           sortCandidatesChronologically();
           updateLiveTicker();
+          renderPublicLiveStatus();
           renderAdmin();
           showToast('تحديث مباشر جديد (Live Sync)', 'success');
+        }
+        if (ev.data && ev.data.type === 'SYNC_PROGRAM_LIVE') {
+          programLiveState = ev.data.data;
+          renderProgramLiveState();
+          showToast('تحديث مباشر جديد للبرنامج', 'info');
         }
       };
     }
@@ -1271,27 +1366,20 @@
       }
       if (e.key === STORAGE_KEY && e.newValue) {
         try {
-          candidates = JSON.parse(e.newValue);
+          candidates = JSON.parse(e.newValue).map(normalizeCandidate);
           sortCandidatesChronologically();
           updateLiveTicker();
+          renderPublicLiveStatus();
           renderAdmin();
         } catch (err) {}
       }
+      if (e.key === PROGRAM_LIVE_KEY && e.newValue) {
+        try {
+          programLiveState = JSON.parse(e.newValue);
+          renderProgramLiveState();
+        } catch (err) {}
+      }
     });
-
-    function updateStepper(done4 = false) {
-      const s1 = document.getElementById('fName').value.trim() && document.getElementById('fAge').value.trim() && document.getElementById('fCollege').value.trim();
-      const s3 = !!currentScreenshotData;
-      const setB = (id, active) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.className = `w-8 h-8 rounded-full flex items-center justify-center text-xs font-latin font-bold transition-all ${active ? 'step-badge-active' : 'step-badge-idle'}`;
-      };
-      setB('stepBadge1', true);
-      setB('stepBadge2', !!s1);
-      setB('stepBadge3', !!s1);
-      setB('stepBadge4', done4 || (!!s1 && s3));
-    }
 
     function isAdminAuthed() {
       try { return sessionStorage.getItem(ADMIN_SESSION_KEY) === '1'; } catch (e) { return false; }
@@ -1322,10 +1410,16 @@
       showToast('تم تسجيل الخروج من الإدارة', 'info');
     }
 
-    function goToTopics() {
+    function goToSection(sectionId) {
       switchView('register');
-      const sec = document.getElementById('topicsAndRecSection');
-      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => {
+        const sec = document.getElementById(sectionId);
+        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
+
+    function goToTopics() {
+      goToSection('topicsAndRecSection');
     }
 
     function switchView(view) {
@@ -1336,114 +1430,13 @@
         const btn = navs[k] ? document.getElementById(navs[k]) : null;
         if (!btn) return;
         if (k === view) {
-          btn.className = 'px-4 py-1.5 rounded-full text-xs sm:text-sm whitespace-nowrap font-bold transition-all souq-pill-dark flex items-center gap-1.5';
+          btn.className = 'px-4 py-3 rounded-2xl text-sm font-bold transition-all souq-pill-dark flex items-center justify-between';
         } else {
-          btn.className = 'px-4 py-1.5 rounded-full text-xs sm:text-sm whitespace-nowrap font-semibold transition-all souq-pill flex items-center gap-1.5';
+          btn.className = 'px-4 py-3 rounded-2xl text-sm font-semibold transition-all souq-pill flex items-center justify-between';
         }
       });
       if (view === 'admin') syncAdminGate();
     }
-
-    document.getElementById('fScreenshot').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          const maxW = 600;
-          const scale = Math.min(1, maxW / img.width);
-          canvas.width = img.width * scale;
-          canvas.height = img.height * scale;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          currentScreenshotData = canvas.toDataURL('image/jpeg', 0.65);
-          document.getElementById('uploadPreviewImg').src = currentScreenshotData;
-          document.getElementById('uploadFileName').textContent = file.name;
-          document.getElementById('uploadPlaceholder').classList.add('hidden');
-          document.getElementById('uploadPreviewWrap').classList.remove('hidden');
-          updateStepper();
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    });
-
-    document.getElementById('regForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (isRegistrationLocked) {
-        showToast('تم تسجيلك بالفعل! رقمك ورابط المجموعة ظاهران في البطاقة بالأسفل', 'info');
-        document.getElementById('successPassCard')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        return;
-      }
-      if (isSubmitting) return;
-
-      const name = document.getElementById('fName').value.trim();
-      const age = parseInt(document.getElementById('fAge').value, 10);
-      const college = document.getElementById('fCollege').value.trim();
-      const phone = document.getElementById('fPhone').value.trim();
-
-      if (!currentScreenshotData) {
-        showToast('يرجى إرفاق لقطة شاشة الدفع (₹50) في الخطوة 03 أولاً', 'error');
-        return;
-      }
-
-      isSubmitting = true;
-      const btn = document.getElementById('submitBtn');
-      const btnText = document.getElementById('submitBtnText');
-      btn.disabled = true;
-      btn.classList.add('opacity-75', 'cursor-not-allowed');
-      btnText.textContent = 'جاري الحفظ والمزامنة...';
-
-      const id = 'ARB-2026-' + Math.floor(1000 + Math.random() * 9000);
-      const newEntry = {
-        id,
-        name,
-        age,
-        college,
-        phone,
-        status: 'pending',
-        screenshot: currentScreenshotData,
-        createdAt: new Date().toISOString()
-      };
-
-      try {
-        candidates.unshift(newEntry);
-        saveCandidates(true);
-        if (window.__fbAddCandidate) {
-          await window.__fbAddCandidate(newEntry);
-        }
-        isRegistrationLocked = true;
-        btn.disabled = true;
-        btn.classList.remove('opacity-75');
-        btn.classList.add('opacity-85', 'cursor-not-allowed');
-        btnText.textContent = '✓ تم التسجيل بنجاح — تم قفل الإرسال';
-        document.getElementById('regSuccessBanner')?.classList.remove('hidden');
-
-        document.getElementById('passCode').textContent = id;
-        document.getElementById('passDetails').textContent = `${name} • ${college} • ${age} سنة`;
-        const passCard = document.getElementById('successPassCard');
-        passCard.classList.remove('hidden');
-        renderQr('passQrBox', `AL-ARABI-2026|ID:${id}|NAME:${name}|COLLEGE:${college}`, 136);
-        launchConfetti();
-        passCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        updateStepper(true);
-
-        e.target.reset();
-        currentScreenshotData = '';
-        document.getElementById('uploadPlaceholder').classList.remove('hidden');
-        document.getElementById('uploadPreviewWrap').classList.add('hidden');
-        showToast('تم التسجيل بنجاح! رقمك: ' + id + ' — يمكنك الآن الانضمام لمجموعة الواتساب', 'success');
-      } catch (err) {
-        btn.disabled = false;
-        btn.classList.remove('opacity-75', 'cursor-not-allowed');
-        btnText.textContent = '04 • تأكيد التسجيل وإصدار البطاقة الذهبية';
-        showToast('حدث خطأ أثناء الحفظ، حاول مرة أخرى', 'error');
-      } finally {
-        isSubmitting = false;
-      }
-    });
 
     function copyGroupInviteLink() {
       copyText(WA_GROUP_LINK, 'تم نسخ رابط مجموعة الواتساب (Group Link Copied)');
@@ -1452,13 +1445,13 @@
     function shareGroupWithCandidate(id) {
       const c = candidates.find(item => item.id === id);
       if (!c) return;
-      const inviteText = `مرحباً ${c.name}،\nتم تسجيلك في مسابقة العربي ٢٠٢٦ (رقم التسجيل: ${c.id}).\nيرجى الانضمام إلى مجموعة المشاركين الرسمية عبر الرابط التالي:\n${WA_GROUP_LINK}`;
+      const inviteText = `مرحباً ${c.name}،\nتحديث مشاركتك في مسابقة العربي ٢٠٢٦ (رقم: ${c.id}).\nحالة الحضور: ${c.arrived ? 'تم الوصول ✓' : 'لم يُسجل الوصول بعد'}\nحالة الفطور: ${c.foodStatus === 'approved' ? 'معتمد 🥞' : (c.foodStatus === 'requested' ? 'قيد الانتظار' : 'غير مطلوب')}\nمجموعة المشاركين الرسمية:\n${WA_GROUP_LINK}`;
       const digits = String(c.phone || '').replace(/\D/g, '');
       if (digits) {
         const num = digits.length === 10 ? '91' + digits : digits;
         window.open(`https://wa.me/${num}?text=${encodeURIComponent(inviteText)}`, '_blank', 'noopener');
       } else {
-        copyText(inviteText, `تم نسخ رسالة الدعوة ورابط المجموعة لـ ${c.name}`);
+        copyText(inviteText, `تم نسخ رسالة التحديث ورابط المجموعة لـ ${c.name}`);
         window.open(`https://wa.me/?text=${encodeURIComponent(inviteText)}`, '_blank', 'noopener');
       }
     }
@@ -1467,32 +1460,145 @@
       const digits = String(c.phone || '').replace(/\D/g, '');
       if (!digits) return '';
       const num = digits.length === 10 ? '91' + digits : digits;
-      const msg = encodeURIComponent(`مرحباً ${c.name}، تم تسجيلك في مسابقة العربي (${c.id}). حالة الطلب الحالية: ${c.status === 'verified' ? 'مؤكد ✅' : 'قيد المراجعة'}`);
+      const arrivalText = c.arrived ? `وصل ✓${c.arrivalTime ? ' (' + c.arrivalTime + ')' : ''}` : 'بانتظار الوصول قبل 9:30 ص';
+      const foodText = c.foodStatus === 'approved' ? 'الفطور معتمد 🥞' : (c.foodStatus === 'requested' ? 'طلب الفطور قيد المراجعة' : 'بدون فطور');
+      const msg = encodeURIComponent(`مرحباً ${c.name} (${c.id})، تحديث مسابقة العربي: الحضور: ${arrivalText} | ${foodText}`);
       return `https://wa.me/${num}?text=${msg}`;
     }
 
-    function renderAdmin() {
-      const q = (document.getElementById('adminSearch')?.value || '').trim().toLowerCase();
-      const filterStatus = document.getElementById('adminStatusFilter')?.value || 'all';
+    let activeLookupQuery = '';
 
-      const total = candidates.length;
-      const verified = candidates.filter(c => c.status === 'verified').length;
-      const pending = candidates.filter(c => c.status === 'pending').length;
+    function checkPersonalStatus() {
+      const val = (document.getElementById('publicStatusSearch')?.value || '').trim();
+      if (!val) {
+        showToast('يرجى إدخال رقم التسجيل أو رقم الهاتف أولاً', 'error');
+        return;
+      }
+      activeLookupQuery = val;
+      renderPublicLiveStatus();
+    }
 
-      document.getElementById('statTotal').textContent = total;
-      document.getElementById('statVerified').textContent = verified;
-      document.getElementById('statPending').textContent = pending;
-      document.getElementById('statRevenue').textContent = '₹' + (verified * 50).toLocaleString('en-IN');
+    function clearPersonalLookup() {
+      activeLookupQuery = '';
+      const input = document.getElementById('publicStatusSearch');
+      if (input) input.value = '';
+      renderPublicLiveStatus();
+    }
+
+    function renderPublicLiveStatus() {
+      const listEl = document.getElementById('publicLiveStatusList');
+      const emptyEl = document.getElementById('publicLiveStatusEmpty');
+      const hintEl = document.getElementById('publicLookupHint');
+      const clearBtn = document.getElementById('publicClearLookupBtn');
+      if (!listEl || !emptyEl) return;
+
+      const arrivedCount = candidates.filter(c => c.arrived).length;
+      const foodApprovedCount = candidates.filter(c => c.foodStatus === 'approved').length;
+      const regDoneCount = candidates.filter(c => c.regCompleted).length;
+
+      const elA = document.getElementById('pubStatArrived');
+      const elF = document.getElementById('pubStatFood');
+      const elR = document.getElementById('pubStatRegDone');
+      if (elA) elA.textContent = arrivedCount;
+      if (elF) elF.textContent = foodApprovedCount;
+      if (elR) elR.textContent = regDoneCount;
+
+      const rawQ = activeLookupQuery.trim();
+      if (!rawQ) {
+        listEl.innerHTML = '';
+        emptyEl.classList.add('hidden');
+        if (hintEl) hintEl.classList.remove('hidden');
+        if (clearBtn) clearBtn.classList.add('hidden');
+        return;
+      }
+
+      if (hintEl) hintEl.classList.add('hidden');
+      if (clearBtn) clearBtn.classList.remove('hidden');
+
+      const qLower = rawQ.toLowerCase();
+      const qDigits = rawQ.replace(/\D/g, '');
+      const qLast10 = qDigits.length >= 8 ? qDigits.slice(-10) : '';
 
       const filtered = candidates.filter(c => {
-        const matchStatus = filterStatus === 'all' || c.status === filterStatus;
-        const matchQ = !q || c.name.toLowerCase().includes(q) || (c.college || '').toLowerCase().includes(q) || c.id.toLowerCase().includes(q);
-        return matchStatus && matchQ;
+        const idMatch = (c.id || '').toLowerCase() === qLower;
+        const cDigits = String(c.phone || '').replace(/\D/g, '');
+        const phoneMatch = qLast10 && cDigits.length >= 8 && cDigits.slice(-10) === qLast10;
+        return idMatch || phoneMatch;
       });
 
+      if (filtered.length === 0) {
+        listEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+      emptyEl.classList.add('hidden');
+
+      listEl.innerHTML = filtered.map(c => {
+        const arrivalBadge = c.arrived
+          ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-900 border border-emerald-400">وصل ✓ ${c.arrivalTime ? escapeHtml(c.arrivalTime) : ''}</span>`
+          : `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#F6F2E7] text-[#5C4B3B] border border-[#C5A059]/50">لم يصل بعد</span>`;
+        const foodBadge = c.foodStatus === 'approved'
+          ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-400">🥞 فطور معتمد</span>`
+          : (c.foodStatus === 'requested'
+            ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#EFE9D8] text-[#9A7426] border border-[#C5A059]">⏳ طلب فطور</span>`
+            : `<span class="px-2.5 py-0.5 rounded-full text-[10px] text-[#5C4B3B] bg-stone-100 border border-stone-300">بدون فطور</span>`);
+        const regBadge = c.regCompleted
+          ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#261B12] text-[#F9EBC3]">📝 تسجيل مكتمل</span>`
+          : `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-rose-50 text-rose-800 border border-rose-300">بانتظار إتمام التسجيل</span>`;
+
+        return `
+          <div class="souq-inner-card rounded-2xl p-4 space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="font-latin text-[10px] text-[#9A7426] font-bold">${escapeHtml(c.id)}</div>
+                <div class="font-bold text-sm text-[#261B12]">${escapeHtml(c.name)}</div>
+                <div class="text-[11px] text-[#5C4B3B]">${escapeHtml(c.college || '-')}</div>
+              </div>
+              ${arrivalBadge}
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 pt-1">
+              ${foodBadge}
+              ${regBadge}
+            </div>
+            ${c.liveNote ? `<div class="text-[11px] text-[#5C4B3B] bg-[#F6F2E7] rounded-xl px-3 py-1.5 border border-[#C5A059]/30">📌 ${escapeHtml(c.liveNote)}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function getFilteredAdminCandidates() {
+      const q = (document.getElementById('adminSearch')?.value || '').trim().toLowerCase();
+      const arrivalFilter = document.getElementById('adminArrivalFilter')?.value || 'all';
+      const foodFilter = document.getElementById('adminFoodFilter')?.value || 'all';
+      return candidates.filter(c => {
+        const matchQ = !q || c.name.toLowerCase().includes(q) || (c.college || '').toLowerCase().includes(q) || c.id.toLowerCase().includes(q);
+        const matchArrival = arrivalFilter === 'all' || (arrivalFilter === 'arrived' ? c.arrived : !c.arrived);
+        const matchFood = foodFilter === 'all' || c.foodStatus === foodFilter;
+        return matchQ && matchArrival && matchFood;
+      });
+    }
+
+    function renderAdmin() {
+      const total = candidates.length;
+      const arrived = candidates.filter(c => c.arrived).length;
+      const foodApproved = candidates.filter(c => c.foodStatus === 'approved').length;
+      const regDone = candidates.filter(c => c.regCompleted).length;
+
+      const sT = document.getElementById('statTotal');
+      const sA = document.getElementById('statArrived');
+      const sF = document.getElementById('statFoodApproved');
+      const sR = document.getElementById('statRegDone');
+      if (sT) sT.textContent = total;
+      if (sA) sA.textContent = arrived;
+      if (sF) sF.textContent = foodApproved;
+      if (sR) sR.textContent = regDone;
+
+      const filtered = getFilteredAdminCandidates();
       const tbody = document.getElementById('adminTableBody');
       const mobileCards = document.getElementById('adminMobileCards');
       const empty = document.getElementById('adminEmptyState');
+      if (!tbody || !empty) return;
+
       if (filtered.length === 0) {
         tbody.innerHTML = '';
         if (mobileCards) mobileCards.innerHTML = '';
@@ -1501,14 +1607,18 @@
       }
       empty.classList.add('hidden');
 
-      const badgeMap = {
-        verified: '<span class="px-2.5 py-0.5 rounded-full text-[11px] bg-emerald-100 text-emerald-900 border border-emerald-400 font-latin font-semibold">Verified</span>',
-        pending: '<span class="px-2.5 py-0.5 rounded-full text-[11px] bg-[#F6F2E7] text-[#9A7426] border border-[#C5A059] font-latin font-semibold">Pending</span>',
-        rejected: '<span class="px-2.5 py-0.5 rounded-full text-[11px] bg-rose-100 text-rose-900 border border-rose-400 font-latin font-semibold">Rejected</span>'
+      const foodLabel = {
+        approved: '🥞 فطور معتمد',
+        requested: '⏳ طلب فطور',
+        none: '— بدون فطور'
       };
 
       tbody.innerHTML = filtered.map((c, idx) => {
         const wa = buildWaLink(c);
+        const foodBtnClass = c.foodStatus === 'approved'
+          ? 'bg-amber-100 text-amber-900 border-amber-400'
+          : (c.foodStatus === 'requested' ? 'bg-[#EFE9D8] text-[#9A7426] border-[#C5A059]' : 'bg-stone-100 text-[#5C4B3B] border-stone-300');
+
         return `
         <tr class="hover:bg-[#F6F2E7]/60 transition">
           <td class="py-3.5 px-4 font-latin text-xs text-[#9A7426] font-bold whitespace-nowrap">
@@ -1518,21 +1628,36 @@
             <div>${escapeHtml(c.name)}</div>
             ${c.phone ? `<div class="text-[11px] text-[#5C4B3B] font-latin" dir="ltr">${escapeHtml(c.phone)}</div>` : ''}
           </td>
-          <td class="py-3.5 px-4 font-latin text-xs font-semibold text-[#261B12]">${c.age}</td>
           <td class="py-3.5 px-4 text-xs text-[#5C4B3B] font-semibold">${escapeHtml(c.college || '-')}</td>
-          <td class="py-3.5 px-4">
-            ${c.screenshot
-              ? `<button onclick="openImgModal('${c.id}')" class="souq-pill px-2.5 py-1 rounded-full text-xs font-latin font-semibold">View Receipt</button>`
-              : `<span class="text-[11px] text-[#5C4B3B] font-latin">Sample</span>`
-            }
+          <td class="py-3.5 px-4 whitespace-nowrap">
+            <button type="button" onclick="toggleArrival('${c.id}')"
+              class="px-3 py-1 rounded-full text-xs font-bold border transition ${c.arrived ? 'bg-emerald-100 text-emerald-900 border-emerald-400' : 'bg-[#F6F2E7] text-[#5C4B3B] border-[#C5A059]/60'}">
+              ${c.arrived ? `وصل ✓ ${c.arrivalTime ? '(' + escapeHtml(c.arrivalTime) + ')' : ''}` : 'تسجيل وصول'}
+            </button>
           </td>
-          <td class="py-3.5 px-4">${badgeMap[c.status] || badgeMap.pending}</td>
+          <td class="py-3.5 px-4 whitespace-nowrap">
+            <button type="button" onclick="cycleFoodStatus('${c.id}')"
+              class="px-3 py-1 rounded-full text-xs font-bold border transition ${foodBtnClass}">
+              ${foodLabel[c.foodStatus] || foodLabel.none}
+            </button>
+          </td>
+          <td class="py-3.5 px-4 whitespace-nowrap">
+            <button type="button" onclick="toggleRegCompleted('${c.id}')"
+              class="px-3 py-1 rounded-full text-xs font-bold border transition ${c.regCompleted ? 'bg-[#261B12] text-[#F9EBC3] border-[#C5A059]' : 'bg-rose-50 text-rose-900 border-rose-300'}">
+              ${c.regCompleted ? 'مكتمل ✓' : 'قيد الإتمام'}
+            </button>
+          </td>
+          <td class="py-3.5 px-4 min-w-[160px]">
+            <div class="flex items-center gap-1.5">
+              <input id="note-${c.id}" type="text" value="${escapeHtml(c.liveNote || '')}" placeholder="ملاحظة..."
+                onchange="saveLiveNote('${c.id}', this.value)"
+                class="input-souq rounded-lg px-2.5 py-1 text-xs w-32" />
+            </div>
+          </td>
           <td class="py-3.5 px-4 text-left whitespace-nowrap">
             <div class="inline-flex items-center gap-1.5">
-              <button type="button" onclick="shareGroupWithCandidate('${c.id}')" title="Share WhatsApp Group Link" class="px-2.5 py-1 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-latin font-semibold">Group Link</button>
+              <button type="button" onclick="shareGroupWithCandidate('${c.id}')" title="Share WhatsApp Update" class="px-2.5 py-1 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-latin font-semibold">Group</button>
               ${wa ? `<a href="${wa}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-full bg-emerald-100 hover:bg-emerald-200 text-emerald-900 border border-emerald-400 text-xs font-latin font-semibold">WA</a>` : ''}
-              <button onclick="setStatus('${c.id}', 'verified')" class="px-2.5 py-1 rounded-full bg-[#261B12] text-[#F9EBC3] text-xs font-latin">✓</button>
-              <button onclick="setStatus('${c.id}', 'rejected')" class="px-2.5 py-1 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-900 border border-rose-400 text-xs font-latin">✕</button>
               <button onclick="deleteCandidate('${c.id}')" class="souq-pill px-2.5 py-1 rounded-full text-xs font-latin">Del</button>
             </div>
           </td>
@@ -1548,37 +1673,107 @@
               <div>
                 <div class="font-latin text-[11px] text-[#9A7426] font-bold">#${idx + 1} • ${escapeHtml(c.id)}</div>
                 <div class="font-bold text-base text-[#261B12] mt-0.5">${escapeHtml(c.name)}</div>
-                <div class="text-xs text-[#5C4B3B] font-semibold">${c.college ? escapeHtml(c.college) + ' • ' : ''}<span class="font-latin">${c.age} yrs</span></div>
+                <div class="text-xs text-[#5C4B3B] font-semibold">${escapeHtml(c.college || '-')}</div>
                 ${c.phone ? `<div class="text-xs text-[#5C4B3B] font-latin mt-0.5" dir="ltr">${escapeHtml(c.phone)}</div>` : ''}
               </div>
-              <div>${badgeMap[c.status] || badgeMap.pending}</div>
+              <button onclick="deleteCandidate('${c.id}')" class="souq-pill px-2.5 py-1 rounded-full text-xs font-latin">Del</button>
             </div>
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#C5A059]/30">
-              ${c.screenshot
-                ? `<button onclick="openImgModal('${c.id}')" class="souq-pill px-3 py-1.5 rounded-full text-xs font-latin font-semibold">View Receipt</button>`
-                : `<span class="text-xs text-[#5C4B3B] font-latin">No Screenshot</span>`
-              }
-              <div class="flex items-center gap-1.5">
-                <button type="button" onclick="shareGroupWithCandidate('${c.id}')" class="px-3 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-latin font-semibold">Share Group</button>
-                ${wa ? `<a href="${wa}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-400 text-xs font-latin font-semibold">WhatsApp</a>` : ''}
-                <button onclick="setStatus('${c.id}', 'verified')" class="px-3 py-1.5 rounded-full bg-[#261B12] text-[#F9EBC3] text-xs font-latin font-bold">✓ Verify</button>
-                <button onclick="setStatus('${c.id}', 'rejected')" class="px-3 py-1.5 rounded-full bg-rose-100 text-rose-900 border border-rose-400 text-xs font-latin">✕</button>
-                <button onclick="deleteCandidate('${c.id}')" class="souq-pill px-3 py-1.5 rounded-full text-xs font-latin">Del</button>
-              </div>
+            <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[#C5A059]/30">
+              <button type="button" onclick="toggleArrival('${c.id}')"
+                class="px-3 py-1.5 rounded-full text-xs font-bold border ${c.arrived ? 'bg-emerald-100 text-emerald-900 border-emerald-400' : 'bg-[#F6F2E7] text-[#5C4B3B] border-[#C5A059]/60'}">
+                ${c.arrived ? `وصل ✓ ${c.arrivalTime ? '(' + escapeHtml(c.arrivalTime) + ')' : ''}` : 'تسجيل وصول'}
+              </button>
+              <button type="button" onclick="cycleFoodStatus('${c.id}')"
+                class="px-3 py-1.5 rounded-full text-xs font-bold border ${c.foodStatus === 'approved' ? 'bg-amber-100 text-amber-900 border-amber-400' : 'bg-[#EFE9D8] text-[#261B12] border-[#C5A059]'}">
+                ${foodLabel[c.foodStatus] || foodLabel.none}
+              </button>
+              <button type="button" onclick="toggleRegCompleted('${c.id}')"
+                class="px-3 py-1.5 rounded-full text-xs font-bold border ${c.regCompleted ? 'bg-[#261B12] text-[#F9EBC3] border-[#C5A059]' : 'bg-rose-50 text-rose-900 border-rose-300'}">
+                ${c.regCompleted ? 'تسجيل مكتمل ✓' : 'قيد الإتمام'}
+              </button>
+            </div>
+            <div class="flex items-center gap-2">
+              <input type="text" value="${escapeHtml(c.liveNote || '')}" placeholder="أضف ملاحظة حية..."
+                onchange="saveLiveNote('${c.id}', this.value)"
+                class="input-souq rounded-xl px-3 py-1.5 text-xs flex-1" />
+              ${wa ? `<a href="${wa}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-400 text-xs font-latin font-semibold">WA</a>` : ''}
             </div>
           </div>`;
         }).join('');
       }
     }
 
-    async function setStatus(id, status) {
+    async function patchCandidate(id, patch, toastMsg) {
       const idx = candidates.findIndex(c => c.id === id);
       if (idx === -1) return;
-      candidates[idx].status = status;
+      candidates[idx] = { ...candidates[idx], ...patch };
       saveCandidates(true);
-      if (window.__fbUpdateStatus) { try { await window.__fbUpdateStatus(id, status); } catch (e) {} }
-      showToast(`Updated ${id} → ${status}`, 'success');
+      if (window.__fbUpdateCandidate) {
+        try { await window.__fbUpdateCandidate(id, patch); } catch (e) {}
+      }
+      if (toastMsg) showToast(toastMsg, 'success');
     }
+
+    function toggleArrival(id) {
+      const c = candidates.find(x => x.id === id);
+      if (!c) return;
+      const nextArrived = !c.arrived;
+      const nowTime = nextArrived ? new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) : '';
+      patchCandidate(id, { arrived: nextArrived, arrivalTime: nowTime }, nextArrived ? `تم تسجيل وصول ${c.name}` : `تم إلغاء حالة الوصول لـ ${c.name}`);
+    }
+
+    function cycleFoodStatus(id) {
+      const c = candidates.find(x => x.id === id);
+      if (!c) return;
+      const order = ['none', 'requested', 'approved'];
+      const next = order[(order.indexOf(c.foodStatus || 'none') + 1) % order.length];
+      const labels = { approved: 'تم اعتماد الفطور 🥞', requested: 'تم تعيين طلب فطور ⏳', none: 'بدون طلب فطور' };
+      patchCandidate(id, { foodStatus: next }, `${c.name}: ${labels[next]}`);
+    }
+
+    function toggleRegCompleted(id) {
+      const c = candidates.find(x => x.id === id);
+      if (!c) return;
+      const next = !c.regCompleted;
+      patchCandidate(id, { regCompleted: next, status: next ? 'verified' : 'pending' }, next ? `تم إتمام تسجيل ${c.name}` : `تم تعليق حالة التسجيل لـ ${c.name}`);
+    }
+
+    function saveLiveNote(id, val) {
+      patchCandidate(id, { liveNote: val.trim() }, 'تم تحديث الملاحظة الحية');
+    }
+
+    document.getElementById('adminAddParticipantForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('admNewName').value.trim();
+      const college = document.getElementById('admNewCollege').value.trim();
+      const phone = document.getElementById('admNewPhone').value.trim();
+      const foodStatus = document.getElementById('admNewFood').value;
+      if (!name || !college) return;
+
+      const id = 'ARB-2026-' + Math.floor(1000 + Math.random() * 9000);
+      const entry = normalizeCandidate({
+        id,
+        name,
+        age: 20,
+        college,
+        phone,
+        status: 'verified',
+        arrived: false,
+        arrivalTime: '',
+        foodStatus,
+        regCompleted: true,
+        liveNote: '',
+        createdAt: new Date().toISOString()
+      });
+
+      candidates.unshift(entry);
+      saveCandidates(true);
+      if (window.__fbAddCandidate) {
+        try { await window.__fbAddCandidate(entry); } catch (err) {}
+      }
+      e.target.reset();
+      showToast(`تمت إضافة ${name} (${id}) بنجاح`, 'success');
+    });
 
     async function deleteCandidate(id) {
       candidates = candidates.filter(c => c.id !== id);
@@ -1587,37 +1782,22 @@
       showToast(`Removed ${id}`, 'info');
     }
 
-    function openImgModal(id) {
-      const c = candidates.find(x => x.id === id);
-      if (!c || !c.screenshot) return;
-      document.getElementById('imgModalTitle').textContent = `${c.name} (${c.id})`;
-      document.getElementById('imgModalSrc').src = c.screenshot;
-      document.getElementById('imgModal').classList.remove('hidden');
-    }
-    function closeImgModal() { document.getElementById('imgModal').classList.add('hidden'); }
-
     function exportCsv() {
-      const header = ['Order', 'ID', 'Name', 'Age', 'College', 'Phone', 'Status', 'CreatedAt'];
-      const rows = candidates.map((c, i) => [i + 1, c.id, c.name, c.age, c.college || '', c.phone || '', c.status, c.createdAt]);
+      const header = ['Order', 'ID', 'Name', 'College', 'Phone', 'Arrived', 'ArrivalTime', 'FoodApproval', 'RegCompleted', 'LiveNote', 'CreatedAt'];
+      const rows = candidates.map((c, i) => [
+        i + 1, c.id, c.name, c.college || '', c.phone || '',
+        c.arrived ? 'Yes' : 'No', c.arrivalTime || '', c.foodStatus || 'none',
+        c.regCompleted ? 'Completed' : 'Pending', c.liveNote || '', c.createdAt
+      ]);
       const csv = '\uFEFF' + [header, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'al-arabi-registrations-2026.csv';
+      a.download = 'al-arabi-live-updates-2026.csv';
       a.click();
       URL.revokeObjectURL(url);
       showToast('CSV exported successfully', 'success');
-    }
-
-    function getFilteredAdminCandidates() {
-      const q = (document.getElementById('adminSearch')?.value || '').trim().toLowerCase();
-      const filterStatus = document.getElementById('adminStatusFilter')?.value || 'all';
-      return candidates.filter(c => {
-        const matchStatus = filterStatus === 'all' || c.status === filterStatus;
-        const matchQ = !q || c.name.toLowerCase().includes(q) || (c.college || '').toLowerCase().includes(q) || c.id.toLowerCase().includes(q);
-        return matchStatus && matchQ;
-      });
     }
 
     function exportAdminPdf() {
@@ -1628,35 +1808,25 @@
       }
 
       const q = (document.getElementById('adminSearch')?.value || '').trim();
-      const filterStatus = document.getElementById('adminStatusFilter')?.value || 'all';
-      const verifiedCount = filtered.filter(c => c.status === 'verified').length;
-      const pendingCount = filtered.filter(c => c.status === 'pending').length;
-      const rejectedCount = filtered.filter(c => c.status === 'rejected').length;
-      const revenue = verifiedCount * 50;
+      const arrivedCount = filtered.filter(c => c.arrived).length;
+      const foodCount = filtered.filter(c => c.foodStatus === 'approved').length;
+      const regCount = filtered.filter(c => c.regCompleted).length;
       const generatedAt = new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
 
-      const statusLabels = {
-        verified: 'Verified',
-        pending: 'Pending',
-        rejected: 'Rejected'
-      };
+      const foodLabels = { approved: 'Approved 🥞', requested: 'Requested', none: 'None' };
 
-      const rowsHtml = filtered.map((c, idx) => {
-        const regDate = c.createdAt ? new Date(c.createdAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : '-';
-        const statusColor = c.status === 'verified' ? '#065F46' : (c.status === 'rejected' ? '#9F1239' : '#9A7426');
-        return `
-          <tr style="border-bottom: 1px solid #E5DCC5;">
-            <td style="padding: 7px 8px; font-size: 11px; color: #5C4B3B;">${idx + 1}</td>
-            <td style="padding: 7px 8px; font-size: 11px; font-weight: 700; color: #9A7426; white-space: nowrap;" dir="ltr">${escapeHtml(c.id)}</td>
-            <td style="padding: 7px 8px; font-size: 12px; font-weight: 700; color: #261B12;">${escapeHtml(c.name)}</td>
-            <td style="padding: 7px 8px; font-size: 11px; text-align: center;">${escapeHtml(String(c.age || '-'))}</td>
-            <td style="padding: 7px 8px; font-size: 11px; color: #5C4B3B;">${escapeHtml(c.college || '-')}</td>
-            <td style="padding: 7px 8px; font-size: 11px; font-family: monospace; white-space: nowrap;" dir="ltr">${escapeHtml(c.phone || '-')}</td>
-            <td style="padding: 7px 8px; font-size: 11px; font-weight: 700; color: ${statusColor};">${statusLabels[c.status] || 'Pending'}</td>
-            <td style="padding: 7px 8px; font-size: 10px; color: #5C4B3B; white-space: nowrap;" dir="ltr">${escapeHtml(regDate)}</td>
-          </tr>
-        `;
-      }).join('');
+      const rowsHtml = filtered.map((c, idx) => `
+        <tr style="border-bottom: 1px solid #E5DCC5;">
+          <td style="padding: 7px 8px; font-size: 11px; color: #5C4B3B;">${idx + 1}</td>
+          <td style="padding: 7px 8px; font-size: 11px; font-weight: 700; color: #9A7426; white-space: nowrap;" dir="ltr">${escapeHtml(c.id)}</td>
+          <td style="padding: 7px 8px; font-size: 12px; font-weight: 700; color: #261B12;">${escapeHtml(c.name)}</td>
+          <td style="padding: 7px 8px; font-size: 11px; color: #5C4B3B;">${escapeHtml(c.college || '-')}</td>
+          <td style="padding: 7px 8px; font-size: 11px; font-weight: 700; color: ${c.arrived ? '#065F46' : '#9A7426'};">${c.arrived ? 'Arrived ' + escapeHtml(c.arrivalTime || '') : 'Pending'}</td>
+          <td style="padding: 7px 8px; font-size: 11px;">${foodLabels[c.foodStatus] || 'None'}</td>
+          <td style="padding: 7px 8px; font-size: 11px; font-weight: 700;">${c.regCompleted ? 'Completed' : 'Pending'}</td>
+          <td style="padding: 7px 8px; font-size: 10px; color: #5C4B3B;">${escapeHtml(c.liveNote || '-')}</td>
+        </tr>
+      `).join('');
 
       let reportEl = document.getElementById('adminPdfReport');
       if (!reportEl) {
@@ -1667,38 +1837,34 @@
       }
 
       reportEl.innerHTML = `
-        <div dir="rtl" style="font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif; color: #261B12;">
+        <div dir="rtl" style="font-family: 'Cairo', sans-serif; color: #261B12;">
           <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #C5A059; padding-bottom: 12px; margin-bottom: 14px;">
             <div>
-              <div style="font-size: 20px; font-weight: 800; color: #261B12;">العربي — كشف بيانات المرشحين</div>
-              <div style="font-size: 12px; color: #5C4B3B; margin-top: 2px;">جامعة دار الهدى الإسلامية • قسم اللغة العربية وآدابها • Al-Arabi Candidate Details</div>
+              <div style="font-size: 20px; font-weight: 800; color: #261B12;">العربي — كشف الحضور والفطور والتسجيل المباشر</div>
+              <div style="font-size: 12px; color: #5C4B3B; margin-top: 2px;">جامعة دار الهدى الإسلامية • قسم اللغة العربية وآدابها</div>
             </div>
             <div style="text-align: left; font-size: 11px; color: #5C4B3B;" dir="ltr">
               <div><strong>Generated:</strong> ${escapeHtml(generatedAt)}</div>
-              <div><strong>Filter:</strong> ${escapeHtml(filterStatus)}${q ? ` • Search: "${escapeHtml(q)}"` : ''}</div>
+              ${q ? `<div><strong>Search:</strong> "${escapeHtml(q)}"</div>` : ''}
             </div>
           </div>
 
-          <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 14px;">
+          <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px;">
             <div style="border: 1px solid #C5A059; border-radius: 8px; padding: 8px 10px; background: #FCF9F2;">
               <div style="font-size: 10px; color: #5C4B3B;">Total Listed</div>
               <div style="font-size: 16px; font-weight: 800;">${filtered.length}</div>
             </div>
             <div style="border: 1px solid #A7F3D0; border-radius: 8px; padding: 8px 10px; background: #ECFDF5;">
-              <div style="font-size: 10px; color: #065F46;">Verified</div>
-              <div style="font-size: 16px; font-weight: 800; color: #065F46;">${verifiedCount}</div>
+              <div style="font-size: 10px; color: #065F46;">Arrived</div>
+              <div style="font-size: 16px; font-weight: 800; color: #065F46;">${arrivedCount}</div>
             </div>
             <div style="border: 1px solid #C5A059; border-radius: 8px; padding: 8px 10px; background: #FFFBEB;">
-              <div style="font-size: 10px; color: #9A7426;">Pending</div>
-              <div style="font-size: 16px; font-weight: 800; color: #9A7426;">${pendingCount}</div>
-            </div>
-            <div style="border: 1px solid #FECDD3; border-radius: 8px; padding: 8px 10px; background: #FFF1F2;">
-              <div style="font-size: 10px; color: #9F1239;">Rejected</div>
-              <div style="font-size: 16px; font-weight: 800; color: #9F1239;">${rejectedCount}</div>
+              <div style="font-size: 10px; color: #9A7426;">Breakfast Approved</div>
+              <div style="font-size: 16px; font-weight: 800; color: #9A7426;">${foodCount}</div>
             </div>
             <div style="border: 1px solid #C5A059; border-radius: 8px; padding: 8px 10px; background: #FCF9F2;">
-              <div style="font-size: 10px; color: #5C4B3B;">Verified Fees</div>
-              <div style="font-size: 16px; font-weight: 800;" dir="ltr">₹${revenue.toLocaleString('en-IN')}</div>
+              <div style="font-size: 10px; color: #261B12;">Reg. Completed</div>
+              <div style="font-size: 16px; font-weight: 800;">${regCount}</div>
             </div>
           </div>
 
@@ -1707,30 +1873,23 @@
               <tr style="background: #261B12; color: #F9EBC3;">
                 <th style="padding: 8px; font-size: 11px;">#</th>
                 <th style="padding: 8px; font-size: 11px;">ID</th>
-                <th style="padding: 8px; font-size: 11px;">الاسم / Name</th>
-                <th style="padding: 8px; font-size: 11px; text-align: center;">العمر / Age</th>
-                <th style="padding: 8px; font-size: 11px;">الكلية / College</th>
-                <th style="padding: 8px; font-size: 11px;">الهاتف / Phone</th>
-                <th style="padding: 8px; font-size: 11px;">الحالة / Status</th>
-                <th style="padding: 8px; font-size: 11px;">التاريخ / Date</th>
+                <th style="padding: 8px; font-size: 11px;">الاسم</th>
+                <th style="padding: 8px; font-size: 11px;">الكلية</th>
+                <th style="padding: 8px; font-size: 11px;">الحضور</th>
+                <th style="padding: 8px; font-size: 11px;">الفطور</th>
+                <th style="padding: 8px; font-size: 11px;">التسجيل</th>
+                <th style="padding: 8px; font-size: 11px;">ملاحظة</th>
               </tr>
             </thead>
-            <tbody>
-              ${rowsHtml}
-            </tbody>
+            <tbody>${rowsHtml}</tbody>
           </table>
         </div>
       `;
 
       document.body.classList.add('printing-admin-pdf');
-      const cleanup = () => {
-        document.body.classList.remove('printing-admin-pdf');
-      };
+      const cleanup = () => { document.body.classList.remove('printing-admin-pdf'); };
       window.addEventListener('afterprint', cleanup, { once: true });
-      setTimeout(() => {
-        window.print();
-        setTimeout(cleanup, 1500);
-      }, 120);
+      setTimeout(() => { window.print(); setTimeout(cleanup, 1500); }, 120);
     }
 
     function renderQr(containerId, text, size = 180) {
@@ -1744,11 +1903,12 @@
       const url = document.getElementById('customAppUrl').value.trim() || 'https://alarabidh.vercel.app/';
       document.getElementById('portalUrlLabel').textContent = url;
       renderQr('portalQrBox', url, 190);
-      showToast('Updated Registration QR', 'success');
+      showToast('Updated Program QR', 'success');
     }
 
     function downloadQr(containerId, filename) {
       const el = document.getElementById(containerId);
+      if (!el) return;
       const canvas = el.querySelector('canvas');
       const img = el.querySelector('img');
       const dataUrl = canvas ? canvas.toDataURL('image/png') : (img ? img.src : '');
@@ -1827,8 +1987,17 @@
         const colRef = collection(db, 'al_arabi_registrations');
 
         window.__fbAddCandidate = (entry) => setDoc(doc(db, 'al_arabi_registrations', entry.id), entry);
-        window.__fbUpdateStatus = (id, status) => updateDoc(doc(db, 'al_arabi_registrations', id), { status });
+        window.__fbUpdateCandidate = (id, patch) => updateDoc(doc(db, 'al_arabi_registrations', id), patch);
         window.__fbDeleteCandidate = (id) => deleteDoc(doc(db, 'al_arabi_registrations', id));
+
+        const liveDocRef = doc(db, 'al_arabi_program_updates', 'live');
+        window.__fbSaveProgramLive = (state) => setDoc(liveDocRef, state, { merge: true });
+        onSnapshot(liveDocRef, (snap) => {
+          if (snap.exists()) {
+            programLiveState = { ...programLiveState, ...snap.data() };
+            renderProgramLiveState();
+          }
+        });
 
         const recColRef = collection(db, 'al_arabi_recommendations');
         window.__fbAddRec = (entry) => setDoc(doc(db, 'al_arabi_recommendations', entry.id), entry);
@@ -1841,9 +2010,10 @@
         });
 
         onSnapshot(query(colRef, orderBy('createdAt', 'desc')), (snap) => {
-          candidates = snap.docs.map(d => d.data());
+          candidates = snap.docs.map(d => normalizeCandidate(d.data()));
           sortCandidatesChronologically();
           updateLiveTicker();
+          renderPublicLiveStatus();
           renderAdmin();
           document.getElementById('syncLabel').textContent = 'Firebase Live';
         });
@@ -1935,9 +2105,7 @@
     function selectTopicCat(catId) {
       activeTopicCat = catId;
       const searchEl = document.getElementById('topicSearchInput');
-      if (searchEl && searchEl.value.trim()) {
-        searchEl.value = '';
-      }
+      if (searchEl && searchEl.value.trim()) searchEl.value = '';
       document.querySelectorAll('.topic-cat-btn').forEach(btn => {
         const isSelected = btn.getAttribute('data-cat') === catId;
         const numSpan = btn.querySelector('span:first-child');
@@ -1961,9 +2129,7 @@
       renderTopics();
     }
 
-    function filterTopics() {
-      renderTopics();
-    }
+    function filterTopics() { renderTopics(); }
 
     function renderTopics() {
       const grid = document.getElementById('topicsGrid');
@@ -1971,12 +2137,8 @@
       const q = (document.getElementById('topicSearchInput')?.value || '').trim().toLowerCase();
 
       const filteredCats = COMPETITION_TOPICS.filter(cat => {
-        if (!q) {
-          return cat.id === activeTopicCat;
-        }
-        return cat.title.toLowerCase().includes(q) ||
-               cat.num.toLowerCase().includes(q) ||
-               cat.items.some(item => item.toLowerCase().includes(q));
+        if (!q) return cat.id === activeTopicCat;
+        return cat.title.toLowerCase().includes(q) || cat.num.toLowerCase().includes(q) || cat.items.some(item => item.toLowerCase().includes(q));
       });
 
       if (filteredCats.length === 0) {
@@ -1985,9 +2147,7 @@
       }
 
       grid.innerHTML = filteredCats.map(cat => {
-        const matchingItems = q
-          ? cat.items.filter(item => item.toLowerCase().includes(q) || cat.title.toLowerCase().includes(q))
-          : cat.items;
+        const matchingItems = q ? cat.items.filter(item => item.toLowerCase().includes(q) || cat.title.toLowerCase().includes(q)) : cat.items;
         return `
           <div class="souq-inner-card rounded-2xl p-5 sm:p-6">
             <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#C5A059]/30 pb-3.5 mb-4">
@@ -2027,18 +2187,13 @@
       }
       document.getElementById('recModal').classList.remove('hidden');
     }
-
-    function closeRecModal() {
-      document.getElementById('recModal').classList.add('hidden');
-    }
+    function closeRecModal() { document.getElementById('recModal').classList.add('hidden'); }
 
     function loadRecommendations() {
       try {
         const raw = localStorage.getItem(REC_STORAGE_KEY);
         recommendations = raw ? JSON.parse(raw) : [];
-      } catch (e) {
-        recommendations = [];
-      }
+      } catch (e) { recommendations = []; }
       recommendations.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
       renderRecommendations();
     }
@@ -2158,21 +2313,13 @@
 
       const newRec = {
         id: 'REC-' + Date.now() + '-' + Math.floor(100 + Math.random() * 900),
-        name,
-        role,
-        category,
-        title,
-        details,
-        approved: false,
-        createdAt: new Date().toISOString()
+        name, role, category, title, details, approved: false, createdAt: new Date().toISOString()
       };
 
       try {
         recommendations.unshift(newRec);
         saveRecommendations(true);
-        if (window.__fbAddRec) {
-          await window.__fbAddRec(newRec);
-        }
+        if (window.__fbAddRec) await window.__fbAddRec(newRec);
         e.target.reset();
         closeRecModal();
         showToast('شكراً لك! تم إرسال مقترحك بنجاح إلى لجنة المسابقة', 'success');
@@ -2185,14 +2332,12 @@
     });
 
     window.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('upiDeepLink').href = UPI_URI;
-      renderQr('upiQrBox', UPI_URI, 180);
-      renderQr('studioUpiQrBox', UPI_URI, 190);
       renderQr('portalQrBox', document.getElementById('customAppUrl').value, 190);
       updateCountdown();
       setInterval(updateCountdown, 1000);
       renderTopics();
       loadRecommendations();
+      loadProgramLiveState();
       loadCandidates();
       syncAdminGate();
 
@@ -2248,62 +2393,6 @@
         }
       }, { passive: true });
     })();
-
-    // Share Official Pass via WhatsApp
-    function sharePassWhatsApp() {
-      const id = document.getElementById('passCode')?.textContent || '';
-      const details = document.getElementById('passDetails')?.textContent || '';
-      const msg = `تم تسجيلي في مسابقة العربي ٢٠٢٦ (جامعة دار الهدى الإسلامية)%0Aرقم التسجيل: ${encodeURIComponent(id)}%0A${encodeURIComponent(details)}%0Ahttps://alarabidh.vercel.app/`;
-      window.open(`https://wa.me/?text=${msg}`, '_blank', 'noopener');
-    }
-
-    // Gold & Ivory Confetti Celebration on Registration Success
-    function launchConfetti() {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const canvas = document.getElementById('confettiCanvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      canvas.classList.remove('hidden');
-
-      const colors = ['#C5A059', '#D4AF37', '#261B12', '#F5D78E', '#8C6D2E', '#FCF9F2'];
-      const pieces = Array.from({ length: 85 }, () => ({
-        x: Math.random() * canvas.width,
-        y: -20 - Math.random() * canvas.height * 0.35,
-        w: 6 + Math.random() * 6,
-        h: 4 + Math.random() * 5,
-        vx: (Math.random() - 0.5) * 3.5,
-        vy: 2.8 + Math.random() * 3.6,
-        rot: Math.random() * Math.PI * 2,
-        vRot: (Math.random() - 0.5) * 0.16,
-        color: colors[Math.floor(Math.random() * colors.length)]
-      }));
-
-      let frame = 0;
-      function draw() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        pieces.forEach(p => {
-          p.x += p.vx;
-          p.y += p.vy;
-          p.rot += p.vRot;
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.rot);
-          ctx.fillStyle = p.color;
-          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-          ctx.restore();
-        });
-        frame++;
-        if (frame < 130) {
-          requestAnimationFrame(draw);
-        } else {
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-          canvas.classList.add('hidden');
-        }
-      }
-      requestAnimationFrame(draw);
-    }
 
     function openHomeMenu() {
       document.getElementById('homeMenuModal')?.classList.remove('hidden');
